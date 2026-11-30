@@ -64,6 +64,8 @@
 - **Not known then:** today's complete sales, tomorrow's actual weather, tomorrow's sales of any product group.
 - **Weather:** our data has only observed weather. We use it and label results as a **best case** (a real forecast is less accurate), and also run the model without weather to see what weather adds at most.
 - **Kaggle test year (2018-08-01 to 2019-07-31):** sales are withheld, so recent-sales features (lags) are not available there. A Kaggle model can only use calendar, Kiel Week and weather, or sales from before 2018-08-01. Our own validation must follow the same rule if we want its score to predict the Kaggle score.
+- **New features (week 4):**
+  - Saikiran: school holidays SH. Idea: more sales in the holidays (people on vacation, tourists in Kiel). 0/1 column `school_holiday`. Dates from openholidaysapi.org (mainland dates, not the islands). Known years before, so no leakage. Kiel Week was never in the holidays.
 
 ### 7. Data decisions 👤
 <!-- Joins, missing values, encodings, exclusions, each with a reason. Link the entries in DECISIONS.md. -->
@@ -75,6 +77,9 @@ Decided 2026-11-17 (D1–D7, see `DECISIONS.md`):
 - **D5 Features:** weekday, month, Kiel Week, holidays, seasonal bread season (Oct–Jan), weather, precipitation, temperature band (cold <10 °C, mild 10–20 °C, warm ≥20 °C; cut points a draft). No lag features yet.
 - **D6 Test year:** same features built for 2018-08-01 to 2019-07-31, turnover empty.
 - **D7 Output:** `0_DataPreparation/prepared_data.csv`; checks in `checks/test_prepared_data.py`.
+
+Week 4 (team still has to agree):
+- **D8 School holidays:** `school_holiday` = 1 for every day in the SH school holidays (weekends too), also for the test year. Notebook: `0_DataPreparation/saikiran-school-holidays.ipynb`.
 
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->

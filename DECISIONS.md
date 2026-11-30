@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-11-30: School holidays feature
+**Canvas block:** 6, 7
+**Decision:** Saikiran builds the school holidays feature (`school_holiday`, 0/1), see D8.
+**Reason:** D4 said school holidays later. Dates are known long before, so no leakage. Rain is already in the data (D3).
+**Alternatives considered:** rain x product group, day of year as sin/cos, bridge days.
+**Decided by:** Saikiran. Team still has to OK the data source.
+
 ## 2026-11-17: Baseline model setup (B1–B6)
 **Canvas block:** 9
 **Decision:**
