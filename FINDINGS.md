@@ -11,6 +11,13 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - ⏳ Next: cards 02–06, then main model (`3_Model`)
 - ⬜ Presentation
 
+## Week by week (one line per week)
+- **Week 1:** seasonal bread is sold only late Oct to early Jan and builds up through the season (~35 a day late Oct → ~90 early Dec).
+- **Week 2:** weekday matters strongly: Mon–Fri almost flat, Sunday bread −40 %, Sunday rolls +48 %, Sunday confectionery +69 %.
+- **Week 3:** Kiel Week lifts rolls (+21 %) and croissants (+26 %), cakes on 31 Dec are ~7× a normal day, weather effects are small, rain and "2 °C warmer than yesterday" show no clear effect.
+- **Week 4:** school holidays lift croissants (+28 %) and rolls (+27 %), start of month shows no effect, Rolls and Croissants are strongly seasonal (summer high), all year-round groups dropped in 2015/16, and the weekly rhythm dominates (lag 7 autocorrelation up to 0.82).
+- **Week 5:** the calendar-only average (card 01) reaches 22.0 % MAPE, just ahead of naive (22.4 %) but behind the linear regression (19.3 %); it loses on Rolls, Seasonal bread and 24/31 Dec.
+
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
 - Bread **17.5** / 26.5 · Rolls 16.2 / **13.7** · Croissants **19.2** / 21.4 · Confectionery **23.3** / 26.4 · Cakes **16.1** / 19.9 · Seasonal bread **46.3** / 48.4
 - Beats the naive forecast for 5 of 6 groups; **rolls: naive is better**
