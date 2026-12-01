@@ -22,9 +22,10 @@ Team name: **HASH**
   - Calendar-only features: `is_weekend` (Huie, D9), `start_of_month` (Hanif, D10).
   - CAU lecture periods (Hanif, D11): `0_DataPreparation/hanif-university-lecture-dates.csv` (source and confidence per semester). Variable: `uni_lectures`.
 - Kaggle competition (course competition, Week 4):
-  - **Test period:** 2018-08-01 to 2019-07-31 (one full year, 1,948 rows). Turnover is withheld.
+  - **Test period:** 2018-08-01 to 2019-07-30. Kaggle's `test.csv` (columns `id`, `Datum`, `Warengruppe`) has **1,830 rows**: no rows on 10 days (31 Oct, 25/26 Dec 2018, 1 Jan, 20 Mar, 3 Apr, 19 Apr, 1 May, 10 Jul and 31 Jul 2019), and seasonal bread only from 2018-11-01 to 2018-12-28. Turnover is withheld. Our prepared test year (D6) has 1,948 rows, a superset, so uploads are filtered to Kaggle's ids (D12).
+  - **Kaggle test file:** keep it at `data_private/kaggle_test.csv`, which Git ignores. Never commit it, or an upload file built from it (`*_kaggle.csv`).
   - **Metric:** MAPE (mean absolute percentage error), as in the course project description. *To confirm on the Kaggle Overview page:* whether it is averaged over all rows or per product group.
-  - **Submission format:** CSV with one row per test `id`; the `id` is `YYMMDD` + product group (e.g. `1808011` = 2018-08-01, Bread). Our files use the columns `id` and `Umsatz`. *To confirm against the sample submission in the Kaggle Data tab.*
+  - **Submission format:** CSV with one row per test `id`; the `id` is `YYMMDD` + product group (e.g. `1808011` = 2018-08-01, Bread). Our upload files use the columns `id` and `Umsatz`, one row per id of `test.csv` (checked: every Kaggle id has a prediction). *Column names still to confirm against the sample submission or the competition's Evaluation page.*
   - **Product groups:** 1 Bread, 2 Rolls, 3 Croissants, 4 Confectionery, 5 Cakes, 6 Seasonal bread (only sold Oct–Jan).
   - **Why a full year:** the forecast must work in every season, including Kiel Week, Christmas and the seasonal bread season. No sales from the test year are known, so features that use recent sales (lags, moving averages ending yesterday) cannot be used for the submission; only calendar, events and weather (and sales up to 2018-07-31) can.
   - The Kaggle test file stays out of this public repository unless the competition rules allow it.

@@ -106,3 +106,29 @@ def test_submission_plausible(prepared, submission):
     assert (submission["Umsatz"] > 0).all()
     max_train = prepared.loc[prepared["set"] == "train", "Umsatz"].max()
     assert submission["Umsatz"].max() < max_train
+
+
+# --- Kaggle test file (kept out of the repository: data_private/kaggle_test.csv) ---------------
+KAGGLE_TEST = ROOT / "data_private" / "kaggle_test.csv"
+needs_kaggle_file = pytest.mark.skipif(not KAGGLE_TEST.exists(),
+                                       reason="download test.csv from Kaggle to data_private/kaggle_test.csv")
+
+
+@needs_kaggle_file
+def test_every_kaggle_id_has_a_prediction(submission):
+    """Source of truth: Kaggle's own test file. Our prepared test year must cover every id in it."""
+    kaggle = pd.read_csv(KAGGLE_TEST)
+    assert kaggle["id"].is_unique
+    assert set(kaggle["id"]) <= set(submission["id"])
+
+
+@needs_kaggle_file
+def test_kaggle_submission_matches_test_file():
+    """The file to upload has exactly Kaggle's ids, once each, in Kaggle's order, with plausible values."""
+    kaggle = pd.read_csv(KAGGLE_TEST)
+    path = OUT / "card01_submission_kaggle.csv"
+    assert path.exists(), "run card01-average-baseline.ipynb with the Kaggle test file in data_private/"
+    upload = pd.read_csv(path)
+    assert list(upload.columns) == ["id", "Umsatz"]
+    assert list(upload["id"]) == list(kaggle["id"])
+    assert upload["Umsatz"].notna().all() and (upload["Umsatz"] > 0).all()

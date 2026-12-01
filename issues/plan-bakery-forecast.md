@@ -47,7 +47,7 @@ Proposed (team to confirm):
 | Features | each feature has one row per day 2013-07-01 to 2019-07-31 and matches an independent calculation | Python `datetime`/`calendar`, holiday sources |
 | Split | training ends 2017-07-31, validation is exactly 2017-08-01 to 2018-07-31, no date in both | fixed dates from B1 |
 | No leakage | validation predictions do not change if validation turnover is set to empty | the model's own inputs |
-| Predictions | one prediction per validation row and per Kaggle test `id`; no missing or negative values; ids match the test-year rows | prepared test-year rows (1,948) |
+| Predictions | one prediction per validation row and per Kaggle test `id`; no missing or negative values; ids match the test-year rows | prepared test-year rows (1,948) and Kaggle's `test.csv` (1,830 ids, kept out of the repo) |
 | Metrics | MAPE recomputed by hand on a few rows equals the reported value; naive MAPE reproduces 22.4 % | hand calculation, LOG entry |
 
 ## Out of scope
