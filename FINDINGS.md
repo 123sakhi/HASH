@@ -15,7 +15,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Week 1:** Seasonal bread is only sold from late October to early January, and sales grow from about 35 to about 90 a day by early December.
 - **Week 2:** The weekday matters a lot: Monday to Friday are similar, but on Sundays bread sells 40 % less while rolls sell 48 % more.
 - **Week 3:** Kiel Week brings about a quarter more rolls and croissants, New Year's Eve brings 7 times the usual cakes, and the weather hardly matters.
-- **Week 4:** School holidays and summer bring more rolls and croissants, the start of the month makes no difference, and all products sold less in 2015/16.
+- **Week 4:** School holidays and summer bring more rolls and croissants, university lecture days bring about 10 % fewer, the start of the month makes no difference, and all products sold less in 2015/16.
 - **Week 5:** Our simplest forecast (average of the same weekday and month) is off by 22 % on average, a bit better than "same as last week" (22.4 %) but worse than our regression (19.3 %).
 
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
@@ -45,6 +45,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Time series (Croissants, Cakes) – Week 4:** Croissants strongly seasonal (Aug +72 %, Feb −35 %), Cakes hardly (except 31 Dec); both dropped in 2015/16 (−16 % / −10 %), reason unknown; weekend flag hides Bread's Saturday/Sunday split
 - **Sales over time (Bread, Rolls, Confectionery, Seasonal bread) – Week 4:** rolls sell much more in summer (August +43 %, January −25 %), bread changes less, confectionery is high only on a few Sundays in February; seasonal bread grows from about 38 to 90 a day by early December; bread and rolls also fell in 2015/16; sales repeat in a 7-day rhythm
 - **Start of month – Week 4:** makes no real difference for any product (between −1 % and +2 %)
+- **University lecture periods – Week 4:** on CAU lecture days bread, rolls and croissants sell about 10 % less than in the lecture-free weeks at the same time of year; adding it to the regression lowers the error a little (19.3 % → 19.1 %)
 - **For the model:** include weekday, holidays (special days 24/31 Dec, closed days), Kiel Week, seasonal bread season; test weather
 
 ## Still open
@@ -146,6 +147,7 @@ Effect = change in average daily turnover. Weekday effects are vs. the Monday–
 - **Sales repeat every 7 days.** Today's sales are most similar to the same weekday last week (and the same week last year), much more than to yesterday. Only for rolls is yesterday also a good guide.
 - *For the model:* weekday and month explain most of the sales, and we know both in advance. Last week's sales would help, especially for rolls, but we cannot use them for the Kaggle year because those sales are not given. Seasonal bread needs a "week of the season" feature, because its sales change a lot within November.
 - **Start of month (days 1–3):** sales are not clearly higher for any product (between −1 % and +2 %, which could just be chance). Longer windows and leaving out December give the same answer. The end of the month first looked higher, but that was only the week between Christmas and New Year. *For the model:* test it once, but we expect to drop it.
+- **University lecture periods (CAU):** on lecture days bread (−13 %), rolls (−12 %) and croissants (−13 %) sell less than on lecture-free days at the same time of year. We expected the opposite (more students in town); maybe the shop is not near the campus and the lecture-free weeks bring more people with free time. With fake dates (shifted by 2–4 weeks) the differences are mostly small, so it is probably not just the season. In the regression it lowers the error from 19.3 % to 19.1 % (rolls 16.2 → 15.7 %, croissants 19.2 → 18.7 %). *Limit:* some semester dates are estimated (marked in `hanif-university-lecture-dates.csv`). *For the model:* a candidate, test it as its own experiment.
 
 ### Open questions
 

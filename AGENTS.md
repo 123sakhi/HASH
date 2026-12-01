@@ -20,6 +20,7 @@ Team name: **HASH**
   - Public holidays for Schleswig-Holstein: Python package [`holidays`](https://pypi.org/project/holidays/) (installed with uv). Variables: `is_holiday`, `day_before_holiday`.
   - School holidays Schleswig-Holstein: openholidaysapi.org (Saikiran, D8). Variable: `school_holiday`.
   - Calendar-only features: `is_weekend` (Huie, D9), `start_of_month` (Hanif, D10).
+  - CAU lecture periods (Hanif, D11): `0_DataPreparation/hanif-university-lecture-dates.csv` (source and confidence per semester). Variable: `uni_lectures`.
 - Kaggle competition (course competition, Week 4):
   - **Test period:** 2018-08-01 to 2019-07-31 (one full year, 1,948 rows). Turnover is withheld.
   - **Metric:** MAPE (mean absolute percentage error), as in the course project description. *To confirm on the Kaggle Overview page:* whether it is averaged over all rows or per product group.
