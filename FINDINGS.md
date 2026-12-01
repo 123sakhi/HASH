@@ -33,6 +33,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Season/holidays – strong:** seasonal bread ~35 → ~90 a day (late Oct → early Dec); closed 25/26 Dec, 1 Jan; **cakes on 31 Dec ~7× normal**
 - **Weather – weak:** small effects (rolls +0.6 %/°C, cakes −0.7 %/°C); bread unaffected
 - **Kiel Week – clear but only 5 events:** rolls +21 %, croissants +26 %, bread +10 %, cakes +8 %
+- **Time series (Croissants, Cakes) – Week 4:** Croissants strongly seasonal (Aug +72 %, Feb −35 %), Cakes hardly (except 31 Dec); both dropped in 2015/16 (−16 % / −10 %), reason unknown; weekend flag hides Bread's Saturday/Sunday split
 - **For the model:** include weekday, holidays (special days 24/31 Dec, closed days), Kiel Week, seasonal bread season; test weather
 
 ## Still open
@@ -107,6 +108,17 @@ Effect = change in average daily turnover. Weekday effects are vs. the Monday–
 - **Christmas and New Year:** there are no sales on 25 Dec, 26 Dec or 1 Jan in any year. 24 Dec and 31 Dec are busy for Bread (+99 % / +120 %) and Rolls (+55 % / +93 %). *How sure:* weak (5 years each), but the same direction every year.
 - **Cakes on 31 December are about 7 times a normal December/January day** (+627 % on average; between +511 % and +702 % in every one of the 5 years). *How sure:* strong and consistent. *Does not tell us:* which product causes it (possibly New Year's Eve doughnuts; ask the client). It is a single day per year, so the model needs a special rule or a feature for it.
 - *General limit:* all effects are in turnover, not pieces. Price changes between 2013 and 2018 are hidden inside the year effect.
+
+### Week 4 (Huie)
+
+*Notebooks: `1_DatasetCharacteristics/Huie-time-series.ipynb` (Croissants and Cakes, training data 2013-07-01 to 2018-07-31, every calendar day, 38 days without sales left empty) and `0_DataPreparation/huie-is_weekend.ipynb` (weekend feature, D9).*
+
+- **Croissants are strongly seasonal, Cakes hardly.** Average day vs. the group's overall average: Croissants August +72 %, February −35 %, so a summer day sells about 2.6× a winter day (peak July–August, low November–March). Cakes: August +24 %, November −16 %, most months within ±10 %. *How sure:* the same summer peak in all 5 years for Croissants. *Does not tell us:* whether it is tourists, weather or both (Week 3 found only small weather effects within a month).
+- **Cakes' biggest event is New Year's Eve, not a season:** up to 1,879 on 31 Dec against about 250 on a normal day (see Week 3).
+- **Both groups dropped in 2015/16.** Mean per day (August–July years): Croissants −16 %, Cakes −10 % vs. the year before. Croissants then recovered part of it (+2 %, +7 %); Cakes stayed at the lower level (−4 %, +1 %). *How sure:* clear in the 365-day average. *Does not tell us:* why. Both groups dropping in the same year points to something branch-wide; it could also be prices.
+- **Week-to-week changes are large.** Compared with the same weekday one week earlier, turnover changes by a median of 16 % (Croissants) and 13 % (Cakes); only about a third of days are within ±10 %. This is the error of the naive baseline "same weekday last week".
+- **Weekend flag (`is_weekend`):** weekend vs. Monday–Friday in the same month: Rolls +45 %, Croissants +44 %, Confectionery +40 %, Cakes +19 %, Bread −12 %. *Limit:* for Bread (Saturday +17 %, Sunday −40 %) and Confectionery (Saturday +9 %, Sunday +69 %) Saturday and Sunday go different ways, so one weekend flag hides them; `weekday` keeps that detail.
+- *For the model:* `month` matters much more for Croissants than for Cakes; Cakes need the 31 Dec flag. The 2015/16 step fits decision B5 (no straight-line trend), but a level that shifts between years is worth watching in validation.
 
 ### Open questions
 
