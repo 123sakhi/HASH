@@ -120,7 +120,9 @@ Effect = change in average daily turnover. Weekday effects are vs. the Monday–
 - **Cakes on 31 December are about 7 times a normal December/January day** (+627 % on average; between +511 % and +702 % in every one of the 5 years). *How sure:* strong and consistent. *Does not tell us:* which product causes it (possibly New Year's Eve doughnuts; ask the client). It is a single day per year, so the model needs a special rule or a feature for it.
 - *General limit:* all effects are in turnover, not pieces. Price changes between 2013 and 2018 are hidden inside the year effect.
 
-### Week 4 (Huie)
+### Week 4
+
+#### Huie
 
 *Notebooks: `1_DatasetCharacteristics/Huie-time-series.ipynb` (Croissants and Cakes, training data 2013-07-01 to 2018-07-31, every calendar day, 38 days without sales left empty) and `0_DataPreparation/huie-is_weekend.ipynb` (weekend feature, D9).*
 
@@ -131,7 +133,7 @@ Effect = change in average daily turnover. Weekday effects are vs. the Monday–
 - **Weekend flag (`is_weekend`):** weekend vs. Monday–Friday in the same month: Rolls +45 %, Croissants +44 %, Confectionery +40 %, Cakes +19 %, Bread −12 %. *Limit:* for Bread (Saturday +17 %, Sunday −40 %) and Confectionery (Saturday +9 %, Sunday +69 %) Saturday and Sunday go different ways, so one weekend flag hides them; `weekday` keeps that detail.
 - *For the model:* `month` matters much more for Croissants than for Cakes; Cakes need the 31 Dec flag. The 2015/16 step fits decision B5 (no straight-line trend), but a level that shifts between years is worth watching in validation.
 
-### Week 4 (Hanif)
+#### Hanif
 
 *Notebooks: `1_DatasetCharacteristics/hanif-time-series.ipynb` (Bread, Rolls, Confectionery, Seasonal bread; training data, every calendar day, empty days left empty) and `0_DataPreparation/hanif-start-of-month.ipynb` (start-of-month feature, D10).*
 
