@@ -7,7 +7,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - ✅ Data preparation: `0_DataPreparation/prepared_data.csv` (decisions D1–D7, 12 checks passing)
 - ✅ Baseline model: validation MAPE **19.3 %** vs. naive 22.4 % (`2_BaselineModel`, decisions B1–B6)
 - ✅ Week 4: three new features (school holidays, weekend, start of month), sales over time for all six groups, and a written plan (`issues/plan-bakery-forecast.md`)
-- ✅ Week 5: a list of 7 experiments (`issues/`); the first and simplest one is built and is off by 22.0 % on average (it also makes the Kaggle file)
+- ✅ Week 5: a list of 8 experiments (`issues/`); the first and simplest one is built and is off by 22.0 % on average (it also makes the Kaggle file); review lab done (9 planted errors found, one check each, in `05_time_series/`)
 - ⏳ Next: experiments 2–6, then the main model (`3_Model`)
 - ⬜ Presentation
 
@@ -16,7 +16,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Week 2:** The weekday matters a lot: Monday to Friday are similar, but on Sundays bread sells 40 % less while rolls sell 48 % more.
 - **Week 3:** Kiel Week brings about a quarter more rolls and croissants, New Year's Eve brings 7 times the usual cakes, and the weather hardly matters.
 - **Week 4:** School holidays and summer bring more rolls and croissants, university lecture days bring about 10 % fewer, the start of the month makes no difference, and all products sold less in 2015/16.
-- **Week 5:** Our simplest forecast (average of the same weekday and month) is off by 22 % on average, a bit better than "same as last week" (22.4 %) but worse than our regression (19.3 %).
+- **Week 5:** Our simplest forecast (average of the same weekday and month) is off by 22 % on average, about as good as "same as last week" (22.4 %; the difference is within chance) but worse than our regression (19.3 %).
 
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
 - Bread **17.5** / 26.5 · Rolls 16.2 / **13.7** · Croissants **19.2** / 21.4 · Confectionery **23.3** / 26.4 · Cakes **16.1** / 19.9 · Seasonal bread **46.3** / 48.4
