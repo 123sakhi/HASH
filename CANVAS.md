@@ -2,7 +2,7 @@
 
 **Project:** HASH: bakery sales forecast
 **Team:** Hanif Ahmed Sakhi, Afifa Khalid, Huie Feng, Saikiran Panchireddi
-**Version:** 2026-11-17
+**Version:** 2026-12-01
 
 > Owners: 👤 human decides · 🤖 agent drafts, human approves.
 > Keep each block short. Details go in linked files; decisions go in `DECISIONS.md`.
@@ -67,6 +67,7 @@
 - **New features (week 4):**
   - Saikiran: school holidays SH. Idea: more sales in the holidays (people on vacation, tourists in Kiel). 0/1 column `school_holiday`. Dates from openholidaysapi.org (mainland dates, not the islands). Known years before, so no leakage. Kiel Week was never in the holidays.
   - Huie: weekend. Idea: Saturday and Sunday differ strongly from Monday–Friday, which are almost the same (FINDINGS, Week 3). 0/1 column `is_weekend` (1 = Saturday or Sunday). Comes from the calendar, so known in advance, no leakage.
+  - Hanif: start of month. Idea: more money right after payday, so more sales on days 1–3. 0/1 column `start_of_month`. Comes from the calendar, so known in advance, no leakage. Result: no clear effect in any product group (−1 % to +2 %, all p > 0.1), see `0_DataPreparation/hanif-start-of-month.ipynb`.
 - **Leakage check of all features (2026-12-01):** calendar features, Kiel Week, holidays, school holidays, seasonal bread season and weekend are known in advance. Observed weather is not (accepted as best case, see above). Filled weather days use the weather of the day *after* the forecast day (13 training days), see Open questions.
 
 ### 7. Data decisions 👤
@@ -83,10 +84,14 @@ Decided 2026-11-17 (D1–D7, see `DECISIONS.md`):
 Week 4 (team still has to agree):
 - **D8 School holidays:** `school_holiday` = 1 for every day in the SH school holidays (weekends too), also for the test year. Notebook: `0_DataPreparation/saikiran-school-holidays.ipynb`.
 - **D9 Weekend:** `is_weekend` = 1 if `weekday_num` is 5 or 6 (Saturday, Sunday), else 0; also for the test year. Public holidays on weekdays stay 0 (they have their own flag). Not used next to `weekday` (both together repeat the same information); whether it replaces `weekday` is tested in the main model. Built by Huie.
+- **D10 Start of month:** `start_of_month` = 1 on days 1–3 of every month, else 0; also for the test year. No clear effect found, so only a candidate: tested once in the main model, dropped if validation MAPE does not improve. Built by Hanif.
 
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
-Run with `uv run pytest checks/` (12 checks, all passing on 2026-11-17).
+- **Analysis plan:** `issues/plan-bakery-forecast.md` (hypotheses, split, checkpoints; checkpoints proposed 2026-12-01, team to confirm).
+Run with `uv run pytest checks/` (36 checks, all passing on 2026-12-01).
+- **Features:** school holidays, weekend, start of month each match an independent calendar source (`test_school_holidays.py`, `test_is_weekend.py`, `test_start_of_month.py`).
+- **Predictions (card 01):** one prediction per validation row and per test id, predictions recomputed from training rows only (no leakage), metrics recomputed by hand, naive reproduces 22.4 % (`test_card01_average_baseline.py`).
 - **Load:** sales file loads with the expected columns (`test_data_loads.py`).
 - **Prepared table** (`test_prepared_data.py`): training rows and turnover equal the raw sales file; one row per date and product group; correct date ranges; every test-year day present for groups 1–5; `id` matches date and group; no missing features; turnover > 0 in training and empty in test; weekday, Kiel Week, 24/31 Dec match the calendar and raw file; weather within plausible ranges.
 
@@ -97,7 +102,8 @@ Run with `uv run pytest checks/` (12 checks, all passing on 2026-11-17).
 ### 9. Experiments 🤖
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
 - **Baseline (linear regression per group, `2_BaselineModel/baseline-model.ipynb`):** validation MAPE 19.3 % vs. naive "same weekday last week" 22.4 %. Beats naive for 5 of 6 groups, not for rolls (16.2 % vs. 13.7 %). Details in `experiments/LOG.md`.
-- **Best so far:** baseline. Next: main model (`3_Model`).
+- **Experiment cards (Week 5, `issues/`):** 01 average baseline ✅ (22.0 %, adopted as end-to-end baseline) · 02 regression with calendar and events · 03 + weather · 04 + school holidays · 05 weekend instead of weekday · 06 + start of month · 07 neural network (Week 8). Cards are a draft for the team to approve.
+- **Best so far:** linear regression (19.3 %). Next: cards 02–06, then main model (`3_Model`).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

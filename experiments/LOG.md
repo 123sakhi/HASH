@@ -23,3 +23,13 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Checks:** all passing (18, `uv run pytest checks/`).
 **Verdict:** adopted as baseline. Beats the naive forecast for 5 of 6 groups; **not for rolls**.
 **Commit:** see `git log -- 2_BaselineModel` (same commit as this entry).
+
+## 2026-12-01: card 01 Average per product group, weekday and month (end-to-end baseline)
+**Change vs. previous best:** none; this is the lag-free end-to-end baseline from Week 5 (card 01), built next to the existing linear regression.
+**Data / features:** `0_DataPreparation/prepared_data.csv`; product group, weekday, month. No recent sales, no weather. Fallbacks: group × month, then group (5 test-year seasonal bread rows, no validation rows).
+**Config / seed(s):** average turnover per group × weekday × month; deterministic. Fit 2013-07-01 to 2017-07-31, validation 2017-08-01 to 2018-07-31 (B1); Kaggle file refit on all training data (B6).
+**Validation result:** MAPE all groups 22.0 % (naive: 22.4 %, linear regression: 19.3 %).
+**By segment:** MAPE card 01 / naive: Bread 19.9 / 26.5, Rolls 18.9 / 13.7, Croissants 21.0 / 21.4, Confectionery 25.7 / 26.4, Cakes 19.7 / 19.9, Seasonal bread 54.3 / 48.4. Weekends 22.6 / 21.8, Kiel Week 19.3 / 25.1 (45 rows), 24 and 31 Dec 50.8 / 35.5 (11 rows), seasonal bread season 25.1 / 25.2.
+**Checks:** all passing (36, `uv run pytest checks/`), incl. 7 new in `checks/test_card01_average_baseline.py`.
+**Verdict:** adopted as the end-to-end baseline (pipeline works, beats naive overall). Not the best model: the linear regression stays the current best.
+**Commit:** see `git log -- 2_BaselineModel/card01-average-baseline.ipynb` (same commit as this entry).

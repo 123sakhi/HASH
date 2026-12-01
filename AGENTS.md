@@ -18,6 +18,15 @@ Team name: **HASH**
 - Sales, weather and Kiel Week data: see the [dataset documentation](https://github.com/opencampus-sh/intro-to-data-science-and-ml/blob/main/data/bakery/README.md). Load the files from `https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/`.
 - Additional data sources:
   - Public holidays for Schleswig-Holstein: Python package [`holidays`](https://pypi.org/project/holidays/) (installed with uv). Variables: `is_holiday`, `day_before_holiday`.
+  - School holidays Schleswig-Holstein: openholidaysapi.org (Saikiran, D8). Variable: `school_holiday`.
+  - Calendar-only features: `is_weekend` (Huie, D9), `start_of_month` (Hanif, D10).
+- Kaggle competition (course competition, Week 4):
+  - **Test period:** 2018-08-01 to 2019-07-31 (one full year, 1,948 rows). Turnover is withheld.
+  - **Metric:** MAPE (mean absolute percentage error), as in the course project description. *To confirm on the Kaggle Overview page:* whether it is averaged over all rows or per product group.
+  - **Submission format:** CSV with one row per test `id`; the `id` is `YYMMDD` + product group (e.g. `1808011` = 2018-08-01, Bread). Our files use the columns `id` and `Umsatz`. *To confirm against the sample submission in the Kaggle Data tab.*
+  - **Product groups:** 1 Bread, 2 Rolls, 3 Croissants, 4 Confectionery, 5 Cakes, 6 Seasonal bread (only sold Oct–Jan).
+  - **Why a full year:** the forecast must work in every season, including Kiel Week, Christmas and the seasonal bread season. No sales from the test year are known, so features that use recent sales (lags, moving averages ending yesterday) cannot be used for the submission; only calendar, events and weather (and sales up to 2018-07-31) can.
+  - The Kaggle test file stays out of this public repository unless the competition rules allow it.
 
 ## Conventions
 

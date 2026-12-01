@@ -30,6 +30,10 @@ Regression
 4.  [**Model Definition and Evaluation**](3_Model/)
 5.  [**Presentation**](4_Presentation/README.md)
 
+## Split and checks
+
+We forecast a full year ahead without knowing any recent sales, so the data is split **by time, never at random**: the model learns from 1 July 2013 to 31 July 2017 and is evaluated on the following year, 1 August 2017 to 31 July 2018. That validation year has the same length and season as the Kaggle test year (August 2018 to July 2019), so its score is a fair preview of the Kaggle score. A random split would let the model see days from the same weeks it is tested on and would make it look better than it is. All model choices use the validation year only; the test year is predicted once, after the final model is chosen, by refitting on all training data. Automated checks (`uv run pytest checks/`) confirm that the validation set is exactly that year, that every validation row and every test id gets exactly one prediction, that predictions can be recomputed from training rows alone (no leakage), and that the reported MAPE matches a recalculation from the saved predictions.
+
 ## Data
 
 The sales, weather and Kiel Week data are documented in the [course resources repository](https://github.com/opencampus-sh/intro-to-data-science-and-ml/blob/main/data/bakery/README.md). Load them directly from there, e.g.:

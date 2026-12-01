@@ -6,8 +6,17 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - ✅ Project setup, Weeks 1–3 analysis, project question (Q1–Q11)
 - ✅ Data preparation: `0_DataPreparation/prepared_data.csv` (decisions D1–D7, 12 checks passing)
 - ✅ Baseline model: validation MAPE **19.3 %** vs. naive 22.4 % (`2_BaselineModel`, decisions B1–B6)
-- ⏳ Next: main model (`3_Model`)
+- ✅ Week 4: features school holidays (D8), weekend (D9), start of month (D10); time series for all six groups; analysis plan (`issues/plan-bakery-forecast.md`)
+- ✅ Week 5: experiment cards 01–07 (`issues/`); card 01 average baseline: validation MAPE 22.0 % (end-to-end pipeline incl. Kaggle file)
+- ⏳ Next: cards 02–06, then main model (`3_Model`)
 - ⬜ Presentation
+
+## Week by week (one line per week)
+- **Week 1:** seasonal bread is sold only late Oct to early Jan and builds up through the season (~35 a day late Oct → ~90 early Dec).
+- **Week 2:** weekday matters strongly: Mon–Fri almost flat, Sunday bread −40 %, Sunday rolls +48 %, Sunday confectionery +69 %.
+- **Week 3:** Kiel Week lifts rolls (+21 %) and croissants (+26 %), cakes on 31 Dec are ~7× a normal day, weather effects are small, rain and "2 °C warmer than yesterday" show no clear effect.
+- **Week 4:** school holidays lift croissants (+28 %) and rolls (+27 %), start of month shows no effect, Rolls and Croissants are strongly seasonal (summer high), all year-round groups dropped in 2015/16, and the weekly rhythm dominates (lag 7 autocorrelation up to 0.82).
+- **Week 5:** the calendar-only average (card 01) reaches 22.0 % MAPE, just ahead of naive (22.4 %) but behind the linear regression (19.3 %); it loses on Rolls, Seasonal bread and 24/31 Dec.
 
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
 - Bread **17.5** / 26.5 · Rolls 16.2 / **13.7** · Croissants **19.2** / 21.4 · Confectionery **23.3** / 26.4 · Cakes **16.1** / 19.9 · Seasonal bread **46.3** / 48.4
@@ -34,6 +43,8 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Weather – weak:** small effects (rolls +0.6 %/°C, cakes −0.7 %/°C); bread unaffected
 - **Kiel Week – clear but only 5 events:** rolls +21 %, croissants +26 %, bread +10 %, cakes +8 %
 - **Time series (Croissants, Cakes) – Week 4:** Croissants strongly seasonal (Aug +72 %, Feb −35 %), Cakes hardly (except 31 Dec); both dropped in 2015/16 (−16 % / −10 %), reason unknown; weekend flag hides Bread's Saturday/Sunday split
+- **Time series (Bread, Rolls, Confectionery, Seasonal bread) – Week 4:** Rolls strongly seasonal (Aug +43 %, Jan −25 %), Bread moderate, Confectionery peaks only on some February Sundays; Seasonal bread climbs from ~38 to ~90 a day by early December; Bread and Rolls also dropped in 2015/16; weekly rhythm dominates (autocorrelation at lag 7: Rolls 0.82)
+- **Start of month – Week 4:** no clear effect in any group (−1 % to +2 %)
 - **For the model:** include weekday, holidays (special days 24/31 Dec, closed days), Kiel Week, seasonal bread season; test weather
 
 ## Still open
@@ -109,7 +120,9 @@ Effect = change in average daily turnover. Weekday effects are vs. the Monday–
 - **Cakes on 31 December are about 7 times a normal December/January day** (+627 % on average; between +511 % and +702 % in every one of the 5 years). *How sure:* strong and consistent. *Does not tell us:* which product causes it (possibly New Year's Eve doughnuts; ask the client). It is a single day per year, so the model needs a special rule or a feature for it.
 - *General limit:* all effects are in turnover, not pieces. Price changes between 2013 and 2018 are hidden inside the year effect.
 
-### Week 4 (Huie)
+### Week 4
+
+#### Huie
 
 *Notebooks: `1_DatasetCharacteristics/Huie-time-series.ipynb` (Croissants and Cakes, training data 2013-07-01 to 2018-07-31, every calendar day, 38 days without sales left empty) and `0_DataPreparation/huie-is_weekend.ipynb` (weekend feature, D9).*
 
@@ -119,6 +132,20 @@ Effect = change in average daily turnover. Weekday effects are vs. the Monday–
 - **Week-to-week changes are large.** Compared with the same weekday one week earlier, turnover changes by a median of 16 % (Croissants) and 13 % (Cakes); only about a third of days are within ±10 %. This is the error of the naive baseline "same weekday last week".
 - **Weekend flag (`is_weekend`):** weekend vs. Monday–Friday in the same month: Rolls +45 %, Croissants +44 %, Confectionery +40 %, Cakes +19 %, Bread −12 %. *Limit:* for Bread (Saturday +17 %, Sunday −40 %) and Confectionery (Saturday +9 %, Sunday +69 %) Saturday and Sunday go different ways, so one weekend flag hides them; `weekday` keeps that detail.
 - *For the model:* `month` matters much more for Croissants than for Cakes; Cakes need the 31 Dec flag. The 2015/16 step fits decision B5 (no straight-line trend), but a level that shifts between years is worth watching in validation.
+
+#### Hanif
+
+*Notebooks: `1_DatasetCharacteristics/hanif-time-series.ipynb` (Bread, Rolls, Confectionery, Seasonal bread; training data, every calendar day, empty days left empty) and `0_DataPreparation/hanif-start-of-month.ipynb` (start-of-month feature, D10).*
+
+- **Seasons: Rolls strong, Bread moderate, Confectionery its own pattern.** Against the group's average day: Rolls August +43 % and July +41 %, January −25 % (a summer day sells about 1.9× a January day, similar to Croissants). Bread is weaker: August +19 %, January −15 %. Confectionery is the only group that is **not** higher in summer: June −16 %, but February +41 %.
+- **Confectionery's February peak comes from a few Sundays.** The highest February days are Sundays (e.g. 23 Feb 2014: 431 against a median of about 100 in Jan–Mar). The peak is strongest in 2014–2016 and much smaller in 2017–2018. *Does not tell us:* the reason (a local event or a promotion?); not carnival, whose dates move. Ask the client.
+- **Seasonal bread builds up over the season.** Seasons run from late October or early November to about New Year (52–66 days with sales). Mean per day rises from about 38 in week 1 to about 90 in weeks 5–6 (early December), then falls. Since 2015 the season starts about a week later (2 or 3 Nov instead of 24 Oct).
+- **Week:** Bread Saturday +17 %, **Sunday −40 %**; Rolls Saturday +33 %, Sunday +48 %; Confectionery Sunday +69 % (Saturday only +9 %). Same numbers as Week 3, so the calendar view is consistent with the earlier analysis.
+- **Trend (365-day average):** Bread and Rolls both dropped in **2015/16** (Bread −10 %, Rolls −13 % vs. the year before), the same year as Croissants and Cakes (Huie). Bread then recovered (+4 %, +7 %); Rolls stayed at the lower level. Confectionery is almost flat (within ±4 % every year). *How sure:* clear in the 365-day average. *Does not tell us:* why; all four year-round groups dropping in the same year points to something branch-wide (prices, a competitor, a road works period).
+- **Week-to-week changes (error of the naive forecast):** median absolute change Rolls 10 %, Bread 19 %, Confectionery 22 %, Seasonal bread 32 %. Rolls are the most stable group, which explains why the naive forecast is hard to beat for Rolls (baseline: naive 13.7 % vs. regression 16.2 % MAPE).
+- **Autocorrelation:** strongest at **lag 7** (Bread 0.53, Rolls 0.82, Confectionery 0.49) and again at 14, 21 and 364 days: the weekly rhythm dominates. Lag 1 is high only for Rolls (0.74); for Bread it is almost 0, because Saturday and Sunday differ so much. After a 7-day difference, lag 7 turns negative, so the weekly pattern was the main structure.
+- *For the model:* `weekday` and `month` carry most of the signal (a lag-free model can capture it). Recent-sales lags would add information, especially for Rolls, but cannot be used for the Kaggle test year. Seasonal bread needs a "week of season" or day-of-year feature rather than `month`, because it changes a lot within November. The 2015/16 level shift fits decision B5 (no straight-line trend).
+- **Start of month (`start_of_month`, days 1–3):** compared with the same group, month and weekday, no group sells clearly more (Bread +2.0 %, Rolls +1.2 %, Croissants +2.2 %, Confectionery −0.8 %, Cakes +0.2 %, Seasonal bread 0.0 %; all p > 0.2). Days 1–5, 1–7 and leaving out December give the same picture. An end-of-month version looked strong but was only the Christmas week. *For the model:* test once, expect to drop.
 
 ### Open questions
 

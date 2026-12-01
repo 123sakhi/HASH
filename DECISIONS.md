@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-01: Start-of-month feature
+**Canvas block:** 6, 7
+**Decision:** Hanif builds the start-of-month feature (`start_of_month`, 0/1), see D10: 1 on days 1–3 of every month, 0 otherwise, for training and test year.
+**Reason:** Idea: more money right after payday. Comes from the calendar, so known in advance (no leakage). The analysis finds no clear effect (−1 % to +2 % per group, all p > 0.1; same with days 1–5, 1–7 and without December). An end-of-month version looked strong at first but was only the Christmas week.
+**Alternatives considered:** days 1–5 or 1–7 (no stronger); end of month (Christmas artefact); bridge days, day after a holiday, Christmas market season (not chosen).
+**Decided by:** Hanif. Team still has to agree; kept as a candidate to test once in the main model, expected to be dropped.
+
 ## 2026-12-01: Weekend feature
 **Canvas block:** 6, 7
 **Decision:** Huie builds the weekend feature (`is_weekend`, 0/1), see D9: 1 for Saturday and Sunday, 0 for Monday to Friday, for training and test year. Public holidays on weekdays stay 0.
