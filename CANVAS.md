@@ -53,7 +53,7 @@
 <!-- Sources, unit of observation, period covered, keys, known gaps. Link the data fact sheet. -->
 - **Sources:** course sales, weather and Kiel Week files; Schleswig-Holstein public holidays from the Python package `holidays`.
 - **Unit:** one row per date and product group; key `id` = `YYMMDD` + group.
-- **Period:** training 2013-07-01 to 2018-07-31 (9,334 rows); Kaggle test year 2018-08-01 to 2019-07-31 (1,948 rows, turnover withheld).
+- **Period:** training 2013-07-01 to 2018-07-31 (9,334 rows); Kaggle test year 2018-08-01 to 2019-07-30: Kaggle's test file has 1,830 rows (no rows on 10 closed days; seasonal bread only 1 Nov to 28 Dec 2018). Our prepared test year has 1,948 rows, and uploads keep only Kaggle's ids (D12).
 - **Gaps:** 38 days without any sales (mostly holidays); confectionery missing on 53 days; seasonal bread only Oct–Jan; 26 days with filled weather.
 - **Prepared table:** `0_DataPreparation/prepared_data.csv`, built by `0_DataPreparation/data-preparation.ipynb`.
 

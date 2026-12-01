@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-01: Kaggle uploads use exactly the ids of Kaggle's test file (D12)
+**Canvas block:** 5, 7
+**Decision:** Keep the prepared test year as it is (D6, 1,948 rows), but build every Kaggle upload from the ids in Kaggle's `test.csv` (1,830 rows), in that file's order. The test file lives in `data_private/`, which Git ignores, and is never committed.
+**Reason:** Hanif downloaded `test.csv` (Week 5). Every Kaggle id is in our prepared test year, but the file has 118 fewer rows: no rows on 10 days (presumably closed: 31 Oct, 25/26 Dec, 1 Jan, 20 Mar, 3 Apr, 19 Apr, 1 May, 10 Jul, 31 Jul), and seasonal bread only from 1 Nov to 28 Dec 2018 rather than October to January as D6 assumed. An upload with extra rows would not match the competition's rows.
+**Alternatives considered:** drop the 118 rows from the prepared table (rejected: the prepared table would then depend on a file that is not in the repo); commit the test file (rejected: competition rules).
+**Decided by:** Hanif (draft). Team to confirm.
+
 ## 2026-12-01: Card 01 review: accept as end-to-end baseline
 **Canvas block:** 9
 **Decision:** Accept card 01 (average per product group, weekday and month) as the end-to-end baseline, following the `/review-results` review (`2_BaselineModel/card01_review_report.md`). It is not the best model; the linear regression (19.3 %) stays the current best. Plan hypothesis 1 ("calendar alone beats naive") is recorded as **not confirmed**.
