@@ -68,7 +68,7 @@
   - Saikiran: school holidays SH. Idea: more sales in the holidays (people on vacation, tourists in Kiel). 0/1 column `school_holiday`. Dates from openholidaysapi.org (mainland dates, not the islands). Known years before, so no leakage. Kiel Week was never in the holidays.
   - Huie: weekend. Idea: Saturday and Sunday differ strongly from Monday–Friday, which are almost the same (FINDINGS, Week 3). 0/1 column `is_weekend` (1 = Saturday or Sunday). Comes from the calendar, so known in advance, no leakage.
   - Hanif: start of month. Idea: more money right after payday, so more sales on days 1–3. 0/1 column `start_of_month`. Comes from the calendar, so known in advance, no leakage. Result: no clear effect in any product group (−1 % to +2 %, all p > 0.1), see `0_DataPreparation/hanif-start-of-month.ipynb`.
-  - Hanif: university lecture periods (CAU). Idea: more students in town during lectures. 0/1 column `uni_lectures`. Fixed years ahead, so no leakage. Result: bread, rolls, croissants about 10 % *lower* on lecture days; regression MAPE 19.31 → 19.08 %, see `0_DataPreparation/hanif-university-lectures.ipynb`.
+  - Hanif: university lecture periods (CAU). Idea: more students in town during lectures. 0/1 column `uni_lectures`. Fixed years ahead, so no leakage. Result: bread, rolls, croissants about 10 % *lower* on lecture days (significant, p ≤ 0.007; cakes unclear, confectionery not significant); regression MAPE 19.31 → 19.08 %, see `0_DataPreparation/hanif-university-lectures.ipynb`.
 - **Leakage check of all features (2026-12-01):** calendar features, Kiel Week, holidays, school holidays, seasonal bread season and weekend are known in advance. Observed weather is not (accepted as best case, see above). Filled weather days use the weather of the day *after* the forecast day (13 training days), see Open questions.
 
 ### 7. Data decisions 👤
@@ -91,7 +91,7 @@ Week 4 (team still has to agree):
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
 - **Analysis plan:** `issues/plan-bakery-forecast.md` (hypotheses, split, checkpoints; checkpoints proposed 2026-12-01, team to confirm).
-Run with `uv run pytest checks/` (41 checks, all passing on 2026-12-01).
+Run with `uv run pytest checks/` (42 checks, all passing on 2026-12-01).
 - **Features:** school holidays, weekend, start of month each match an independent calendar source (`test_school_holidays.py`, `test_is_weekend.py`, `test_start_of_month.py`).
 - **Predictions (card 01):** one prediction per validation row and per test id, predictions recomputed from training rows only (no leakage), metrics recomputed by hand, naive reproduces 22.4 % (`test_card01_average_baseline.py`).
 - **Load:** sales file loads with the expected columns (`test_data_loads.py`).
