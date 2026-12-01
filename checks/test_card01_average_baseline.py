@@ -129,6 +129,6 @@ def test_kaggle_submission_matches_test_file():
     path = OUT / "card01_submission_kaggle.csv"
     assert path.exists(), "run card01-average-baseline.ipynb with the Kaggle test file in data_private/"
     upload = pd.read_csv(path)
-    assert list(upload.columns) == ["id", "Umsatz"]
+    assert list(upload.columns) == ["id", "umsatz"]  # header as on the competition's Evaluation page
     assert list(upload["id"]) == list(kaggle["id"])
-    assert upload["Umsatz"].notna().all() and (upload["Umsatz"] > 0).all()
+    assert upload["umsatz"].notna().all() and (upload["umsatz"] > 0).all()
