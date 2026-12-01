@@ -66,6 +66,8 @@
 - **Kaggle test year (2018-08-01 to 2019-07-31):** sales are withheld, so recent-sales features (lags) are not available there. A Kaggle model can only use calendar, Kiel Week and weather, or sales from before 2018-08-01. Our own validation must follow the same rule if we want its score to predict the Kaggle score.
 - **New features (week 4):**
   - Saikiran: school holidays SH. Idea: more sales in the holidays (people on vacation, tourists in Kiel). 0/1 column `school_holiday`. Dates from openholidaysapi.org (mainland dates, not the islands). Known years before, so no leakage. Kiel Week was never in the holidays.
+  - Huie: weekend. Idea: Saturday and Sunday differ strongly from Monday–Friday, which are almost the same (FINDINGS, Week 3). 0/1 column `is_weekend` (1 = Saturday or Sunday). Comes from the calendar, so known in advance, no leakage.
+- **Leakage check of all features (2026-12-01):** calendar features, Kiel Week, holidays, school holidays, seasonal bread season and weekend are known in advance. Observed weather is not (accepted as best case, see above). Filled weather days use the weather of the day *after* the forecast day (13 training days), see Open questions.
 
 ### 7. Data decisions 👤
 <!-- Joins, missing values, encodings, exclusions, each with a reason. Link the entries in DECISIONS.md. -->
@@ -80,6 +82,7 @@ Decided 2026-11-17 (D1–D7, see `DECISIONS.md`):
 
 Week 4 (team still has to agree):
 - **D8 School holidays:** `school_holiday` = 1 for every day in the SH school holidays (weekends too), also for the test year. Notebook: `0_DataPreparation/saikiran-school-holidays.ipynb`.
+- **D9 Weekend:** `is_weekend` = 1 if `weekday_num` is 5 or 6 (Saturday, Sunday), else 0; also for the test year. Public holidays on weekdays stay 0 (they have their own flag). Not used next to `weekday` (both together repeat the same information); whether it replaces `weekday` is tested in the main model. Built by Huie.
 
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
@@ -111,6 +114,7 @@ See `FINDINGS.md` (running log, one section per week, with a summary table per f
 - Exact time of the daily baking decision (assumed 14:00–15:00 the day before). Resolves: team, ideally confirmed with the client.
 - How the manager decides today (assumed: same weekday last week plus experience). Resolves: client.
 - Whether baking too little is really worse than too much, and for which groups. Resolves: client.
+- Filled weather uses the day after the forecast day (interpolation, 13 training days): accept as part of the weather best case, or fill only from earlier days? Resolves: team.
 - Recent-sales features: build two model versions (with lags for real use, without lags for Kaggle) or only the Kaggle-compatible one? Resolves: team, when building the model.
 
 ## Decision log

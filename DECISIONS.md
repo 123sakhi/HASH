@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-01: Weekend feature
+**Canvas block:** 6, 7
+**Decision:** Huie builds the weekend feature (`is_weekend`, 0/1), see D9: 1 for Saturday and Sunday, 0 for Monday to Friday, for training and test year. Public holidays on weekdays stay 0.
+**Reason:** Weekday is a strong factor, but almost all of it is the weekend: Monday to Friday are nearly flat, Saturday and Sunday differ strongly (e.g. bread Sunday −40 %, rolls Sunday +48 %; FINDINGS, Week 3). One weekend flag needs fewer parameters than seven weekdays. Comes from the calendar, so known in advance (leakage check 2026-12-01: no leakage).
+**Alternatives considered:** keep only `weekday` (more detail, more parameters); use both `weekday` and `is_weekend` (rejected: collinear, the weekend flag repeats Saturday + Sunday); count public holidays as weekend (not chosen: holidays have their own flag).
+**Decided by:** Huie. Team still has to agree; whether it replaces `weekday` is tested in the main model.
+
 ## 2026-11-30: School holidays feature
 **Canvas block:** 6, 7
 **Decision:** Saikiran builds the school holidays feature (`school_holiday`, 0/1), see D8.
