@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-01: University lecture periods feature
+**Canvas block:** 6, 7
+**Decision:** Hanif builds `uni_lectures` (0/1), see D11: 1 on CAU lecture days, 0 in the lecture-free time and the Christmas break, for training and test year.
+**Reason:** Lecture periods are fixed years ahead (no leakage). Bread, rolls and croissants sell about 10 % less on lecture days than in lecture-free weeks at the same time of year (week of year and school holidays held constant, Christmas weeks left out); placebo dates give much smaller effects. Adding it to the linear regression lowers validation MAPE from 19.31 % to 19.08 %.
+**Alternatives considered:** a summer-only lecture-free flag (overlaps school holidays); exam periods (not tested).
+**Decided by:** Hanif. Team still has to agree; some semester dates are estimated (confidence column) and should be checked. Tested as card 08.
+
 ## 2026-12-01: Start-of-month feature
 **Canvas block:** 6, 7
 **Decision:** Hanif builds the start-of-month feature (`start_of_month`, 0/1), see D10: 1 on days 1–3 of every month, 0 otherwise, for training and test year.
