@@ -1,6 +1,6 @@
 # Analysis plan: bakery sales forecast
 
-*Status: draft from Week 4 (2026-12-01). The checkpoints below are proposed and need the team's confirmation in the Week 5 session before experiment cards are built on them.*
+*Status: draft from Week 4, updated in Week 5 (2026-12-01). The checkpoints below are proposed and need the team's confirmation in the Week 5 session before experiment cards are built on them.*
 
 ## Decision and questions
 Every afternoon the operations manager decides how much of each of the six product groups to bake for the whole next day. We forecast tomorrow's turnover per product group and check which factors (weekday, season and holidays, weather, Kiel Week) change that forecast enough to change the plan.
@@ -8,14 +8,15 @@ Every afternoon the operations manager decides how much of each of the six produ
 ## Hypotheses
 Written before any model result is seen. Each is tested as one experiment card that adds or changes one thing; the decision rule applies to validation MAPE (all groups).
 
-1. **Calendar alone beats the naive forecast.** An average per product group, weekday and month is better than "same weekday last week". *Test:* card 1 vs. naive. *Expected:* lower MAPE. *Rule:* if not, the calendar features are not enough and we rethink before adding more.
+1. **Calendar alone beats the naive forecast.** An average per product group, weekday and month is better than "same weekday last week". *Test:* card 1 vs. naive. *Expected:* lower MAPE. *Rule:* if not, the calendar features are not enough and we rethink before adding more. **Result (card 01, Week 5): not confirmed:** 22.0 % vs naive 22.4 %, a difference within chance, and worse for rolls and seasonal bread. Whether to rethink is for the team (see Open questions).
 2. **Holidays and special days help.** Public holidays, the day before a holiday, 24 and 31 December. *Expected:* lower MAPE, especially on these days. *Rule:* keep if overall MAPE drops by at least 0.5 points, or the special-day segment improves without any group getting more than 1 point worse.
 3. **Kiel Week helps rolls and croissants.** *Expected:* better Kiel Week segment. *Rule:* as in 2, with the Kiel Week segment.
 4. **School holidays help** (D8). *Expected:* lower MAPE for rolls and croissants. *Rule:* as in 2.
 5. **Weather helps a little** (temperature, cloud cover, precipitation; observed weather = best case). *Expected:* small gain, mostly rolls and cakes. *Rule:* keep only if MAPE drops by at least 0.5 points; report results with and without weather.
 6. **Weekend flag instead of weekday** (D9). *Expected:* no gain or worse for bread and confectionery. *Rule:* replace `weekday` only if MAPE is not worse.
 7. **Start of month** (D10). *Expected:* no gain. *Rule:* drop unless MAPE drops by at least 0.5 points.
-8. **A non-linear model (neural network, Week 8) beats linear regression.** *Rule:* adopt if MAPE is at least 1 point lower and no group is more than 2 points worse.
+8. **University lecture periods** (D11, card 08; *added in Week 5, after the Week 4 analysis, so not written before seeing a result*). Week 4 found bread, rolls and croissants about 10 % lower on CAU lecture days (significant, p ≤ 0.007), and a first test in the regression lowered MAPE from 19.31 % to 19.08 %. *Expected:* small gain, mostly rolls and croissants. *Rule:* keep if MAPE drops by at least 0.5 points and no group is more than 1 point worse; discuss with the team if the gain is smaller but consistent.
+9. **A non-linear model (neural network, Week 8) beats linear regression.** *Rule:* adopt if MAPE is at least 1 point lower and no group is more than 2 points worse.
 
 ## Target and unit
 Turnover of one product group on one day (one row = date × product group), forecast at about 14:00 the day before. Forecast in turnover, not pieces.
@@ -55,4 +56,6 @@ Price data and conversion into pieces, unsold goods, other branches, real weathe
 ## Open questions
 - Lag features: one Kaggle-compatible model only, or a second version with recent sales for real use? *Resolves:* team, Week 6.
 - Filled weather days use the day after the forecast day (13 days): accept or fill only from earlier days? *Resolves:* team.
-- D8–D10 (school holidays, weekend, start of month) still need team agreement. *Resolves:* team, Week 5 session.
+- D8–D11 (school holidays, weekend, start of month, university lectures) still need team agreement. *Resolves:* team, Week 5 session.
+- Hypothesis 1 not confirmed (card 01 about as good as naive): rethink the calendar features first, or go on to card 02, since the linear regression (19.3 %) already beats naive? *Resolves:* team, Week 5 session.
+- Afifa has no Week 4 feature yet (each member chooses one, block 6). *Resolves:* Afifa and the team, Week 5 session.

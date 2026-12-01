@@ -2,6 +2,20 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-01: Card 01 review: accept as end-to-end baseline
+**Canvas block:** 9
+**Decision:** Accept card 01 (average per product group, weekday and month) as the end-to-end baseline, following the `/review-results` review (`2_BaselineModel/card01_review_report.md`). It is not the best model; the linear regression (19.3 %) stays the current best. Plan hypothesis 1 ("calendar alone beats naive") is recorded as **not confirmed**.
+**Reason:** All 42 checks pass, there is no leakage (recomputed independently), and the submission covers all 1,948 test ids. But 22.04 % vs naive 22.39 % is within chance (95 % range of the difference −2.6 to +1.7 points), and MAE is a tie. It forecasts too high in every group, and is worse than naive for rolls, seasonal bread, weekends and 24/31 Dec.
+**Alternatives considered:** redo card 01 (not needed, since the pipeline is correct); drop it (no, it is the working pipeline that later cards build on).
+**Decided by:** Hanif (draft, following the review). Team to confirm, and to decide whether hypothesis 1 means rethinking the calendar features before card 02.
+
+## 2026-12-01: Week 5 split decision confirmed
+**Canvas block:** 4, 8
+**Decision:** Keep the split from B1 for all experiment cards: train on 2013-07-01 to 2017-07-31, validate on 2017-08-01 to 2018-07-31 (the last year before the Kaggle test year), never shuffled. The Kaggle test year is only predicted after a model is chosen, by refitting on all training data (B6).
+**Reason:** This is the split the course recommends in Week 5. The validation year has the same length and seasons as the test year. The Week 5 review lab showed what a random split does: every validation day was also a training day, and the score looked better than a real forecast.
+**Alternatives considered:** random split (leakage, rejected); several validation years (rolling origin), possible later for more stable scores.
+**Decided by:** Hanif (draft). Team to confirm in the Week 5 session.
+
 ## 2026-12-01: University lecture periods feature
 **Canvas block:** 6, 7
 **Decision:** Hanif builds `uni_lectures` (0/1), see D11: 1 on CAU lecture days, 0 in the lecture-free time and the Christmas break, for training and test year.

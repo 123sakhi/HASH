@@ -104,7 +104,7 @@ Run with `uv run pytest checks/` (42 checks, all passing on 2026-12-01).
 ### 9. Experiments 🤖
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
 - **Baseline (linear regression per group, `2_BaselineModel/baseline-model.ipynb`):** validation MAPE 19.3 % vs. naive "same weekday last week" 22.4 %. Beats naive for 5 of 6 groups, not for rolls (16.2 % vs. 13.7 %). Details in `experiments/LOG.md`.
-- **Experiment cards (Week 5, `issues/`):** 01 average baseline ✅ (22.0 %, adopted as end-to-end baseline) · 02 regression with calendar and events · 03 + weather · 04 + school holidays · 05 weekend instead of weekday · 06 + start of month · 08 + university lectures · 07 neural network (Week 8). Cards are a draft for the team to approve.
+- **Experiment cards (Week 5, `issues/`):** 01 average baseline ✅ (22.0 %, accepted after review as the end-to-end pipeline; about as good as naive 22.4 %, not clearly better) · 02 regression with calendar and events · 03 + weather · 04 + school holidays · 05 weekend instead of weekday · 06 + start of month · 08 + university lectures · 07 neural network (Week 8). Cards are a draft for the team to approve.
 - **Best so far:** linear regression (19.3 %). Next: cards 02–06, then main model (`3_Model`).
 
 ### 10. Findings 🤖
