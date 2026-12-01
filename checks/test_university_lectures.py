@@ -68,3 +68,12 @@ def test_known_dates(feature):
     assert flag["2015-10-19"] == 1   # first lecture day WS 2015/16
     assert flag["2013-12-30"] == 0   # Christmas break (23.12.2013–06.01.2014)
     assert flag["2014-02-18"] == 0   # day after WS 2013/14 ends (17.02.2014)
+
+
+def test_effects_file():
+    """The saved effects table: 5 product groups x 2 kinds of controls, ranges around each effect."""
+    eff = pd.read_csv(PREP / "hanif-university-lectures-effects.csv")
+    assert len(eff) == 10
+    assert set(eff["controls"]) == {"same week of year", "same month"}
+    assert (eff["ci_low_%"] <= eff["effect_%"]).all() and (eff["effect_%"] <= eff["ci_high_%"]).all()
+    assert (eff["significant_5pct"] == (eff["p_value"] < 0.05)).all()

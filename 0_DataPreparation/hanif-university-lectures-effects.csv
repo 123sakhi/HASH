@@ -1,0 +1,11 @@
+product_group,controls,effect_%,ci_low_%,ci_high_%,p_value,significant_5pct
+Bread,same week of year,-12.6157,-19.3451,-5.325,0.001,True
+Rolls,same week of year,-12.0293,-17.4859,-6.2119,0.0001,True
+Croissants,same week of year,-13.0623,-18.9496,-6.7473,0.0001,True
+Confectionery,same week of year,-6.7764,-14.0436,1.1051,0.0902,False
+Cakes,same week of year,-9.1909,-13.547,-4.6153,0.0001,True
+Bread,same month,-7.1113,-11.9697,-1.9848,0.0071,True
+Rolls,same month,-8.7769,-12.5968,-4.79,0.0,True
+Croissants,same month,-12.8711,-17.7266,-7.7291,0.0,True
+Confectionery,same month,3.7937,-3.4469,11.5772,0.3129,False
+Cakes,same month,-1.217,-5.5677,3.3341,0.5942,False
