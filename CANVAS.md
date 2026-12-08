@@ -109,6 +109,7 @@ Run with `uv run pytest checks/` (42 checks, all passing on 2026-12-01).
   - [card 02](issues/02-linear-regression-calendar-events.md), linear regression with calendar, holidays and Kiel Week (no weather): **19.60 %**. Forecast adopted as the weather-free calendar model, finding **accept**. It beats card 01 by 2.44 points, but not the regression with weather (19.31 %).
   - [card 08 (Hanif)](issues/08-hanif-add-university-lectures.md), card 02 + university lectures: **19.37 %**. Forecast **rejected** (0.23 points < 0.5), finding **drop for now**: within chance, fake dates do almost as well, and it depends on estimated dates.
   - Other members: one card each (feature or interaction), still to come.
+- **Kaggle (2026/27 competition, Team 2, public score; a check only, never used to choose):** card 01 19.5 %, card 02 19.0 %.
 - **Best so far:** the regression with observed weather (`2_BaselineModel`, 19.31 %, best case), then card 02 (19.60 %, no weather). Next: one card each on top of card 02, then the team decision call.
 
 ### 10. Findings 🤖
