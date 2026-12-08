@@ -15,4 +15,4 @@ Adopt if MAPE is at least 1 point lower than the current best and no group is mo
 Card 01 checks; results stable across seeds.
 
 ## Blocked by
-04, 05, 06, 08
+02 to 08 (best linear card)

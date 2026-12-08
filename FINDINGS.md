@@ -8,7 +8,8 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - ✅ Baseline model: validation MAPE **19.3 %** vs. naive 22.4 % (`2_BaselineModel`, decisions B1–B6)
 - ✅ Week 4: three new features (school holidays, weekend, start of month), sales over time for all six groups, and a written plan (`issues/plan-bakery-forecast.md`)
 - ✅ Week 5: a list of 8 experiments (`issues/`); the first and simplest one is built and is off by 22.0 % on average (it also makes the Kaggle file); review lab done (9 planted errors found, one check each, in `05_time_series/`); Kaggle test file downloaded and checked (1,830 ids, all covered by our forecast; closed days and seasonal bread outside 1 Nov to 28 Dec are not in it); first Kaggle score for card 01: public 19.5 %, private 17.9 % (validation 22.0 %)
-- ⏳ Next: experiments 2–6, then the main model (`3_Model`)
+- ✅ Week 6: first linear model (card 02, 19.6 %, adopted); Hanif's card 08 (university lectures) rejected and dropped for now
+- ⏳ Next: one card each on top of card 02, the team decision call, the three sentences for the operations manager
 - ⬜ Presentation
 
 ## Week by week (one line per week)
@@ -17,6 +18,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Week 3:** Kiel Week brings about a quarter more rolls and croissants, New Year's Eve brings 7 times the usual cakes, and the weather hardly matters.
 - **Week 4:** School holidays and summer bring more rolls and croissants, university lecture days bring about 10 % fewer, the start of the month makes no difference, and all products sold less in 2015/16.
 - **Week 5:** Our simplest forecast (average of the same weekday and month) is off by 22 % on average, about as good as "same as last week" (22.4 %; the difference is within chance) but worse than our regression (19.3 %).
+- **Week 6:** A linear model with weekday, month, holidays and Kiel Week is off by 19.6 % on average, clearly better than "the usual for this weekday and month" (22.0 %), but weather would still add about 0.3 points; adding university lecture days does not reliably help.
 
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
 - Bread **17.5** / 26.5 · Rolls 16.2 / **13.7** · Croissants **19.2** / 21.4 · Confectionery **23.3** / 26.4 · Cakes **16.1** / 19.9 · Seasonal bread **46.3** / 48.4

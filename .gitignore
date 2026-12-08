@@ -16,4 +16,4 @@ Thumbs.db
 
 # Kaggle files: keep out of this public repository (competition rules)
 data_private/
-2_BaselineModel/*_kaggle.csv
+*_kaggle.csv
