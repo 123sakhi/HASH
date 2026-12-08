@@ -7,7 +7,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - ✅ Data preparation: `0_DataPreparation/prepared_data.csv` (decisions D1–D7, 12 checks passing)
 - ✅ Baseline model: validation MAPE **19.3 %** vs. naive 22.4 % (`2_BaselineModel`, decisions B1–B6)
 - ✅ Week 4: three new features (school holidays, weekend, start of month), sales over time for all six groups, and a written plan (`issues/plan-bakery-forecast.md`)
-- ✅ Week 5: a list of 8 experiments (`issues/`); the first and simplest one is built and is off by 22.0 % on average (it also makes the Kaggle file); review lab done (9 planted errors found, one check each, in `05_time_series/`); Kaggle test file downloaded and checked (1,830 ids, all covered by our forecast; closed days and seasonal bread outside 1 Nov to 28 Dec are not in it); first Kaggle score for card 01: public 19.5 %, private 17.9 % (validation 22.0 %)
+- ✅ Week 5: a list of 8 experiments (`issues/`); the first and simplest one is built and is off by 22.0 % on average (it also makes the Kaggle file); review lab done (9 planted errors found, one check each, in `05_time_series/`); Kaggle test file downloaded and checked (1,830 ids, all covered by our forecast; closed days and seasonal bread outside 1 Nov to 28 Dec are not in it); first Kaggle score for card 01: public 19.5 %, private 17.9 % (validation 22.0 %), on last year's competition by mistake, so it is to be resubmitted to the 2026/27 one
 - ✅ Week 6: first linear model (card 02, 19.6 %, adopted); Hanif's card 08 (university lectures) rejected and dropped for now
 - ⏳ Next: one card each on top of card 02, the team decision call, the three sentences for the operations manager
 - ⬜ Presentation
