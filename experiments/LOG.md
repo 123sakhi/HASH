@@ -47,6 +47,7 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **By segment:** MAPE card 02 / card 01: Bread 17.5 / 19.9, Rolls 16.9 / 18.9, Croissants 19.6 / 21.0, Confectionery 23.2 / 25.7, Cakes 16.2 / 19.7, Seasonal bread 49.3 / 54.3. Weekends 20.8 / 22.6, Kiel Week 18.4 / 19.3, 24/31 Dec 45.6 / 50.8, seasonal bread season 21.9 / 25.1. Still worse than naive for rolls (13.7) and on 24/31 Dec (35.5).
 **Checks:** all passing (58), including the new `checks/test_linear_cards.py`. Every Kaggle test id has a prediction (1,830).
 **Verdict:** forecast ADOPTED as the weather-free calendar model (2.44 points better than card 01, 95 % range 1.7 to 3.2; rule ≥ 0.5). It is not the overall best: the regression with observed weather is 0.29 points better (95 % range 0.03 to 0.56), so weather adds at most about 0.3 points (best case). Finding: **accept** (review 2026-12-08, `3_Model/card02_review_report.md`). The special-day gains (Kiel Week, 24/31 Dec) are within chance. In seasonal bread the day-before-holiday effect cannot be separated from 24/31 Dec, which affects one validation day (30 Oct 2017) but no Kaggle rows.
+**Kaggle score, 2026/27 competition (2026-12-08, Team 2, submitted by Hanif):** public **0.19043 (19.0 %)**, against card 01 at 0.19512 (19.5 %). It points the same way as validation (19.60 vs 22.04 %); the private score is shown on 2027-01-19. Not used to choose models.
 **Commit:** see `git log -- 3_Model/card02-linear-regression.ipynb`.
 
 ## 2026-12-08: card 08 (Hanif) card 02 + university lecture periods
