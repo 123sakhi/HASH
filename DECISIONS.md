@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-08: Card 04 (Saikiran, school holidays): rejected, finding accepted
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule: 19.59 % vs 19.60 % for card 02, so only 0.01 points better (rule needs 0.5; 95 % range −0.68 to +0.66). Review finding: **accept**, it's a valid negative result. Card 02 stays our weather-free calendar model.
+**Reason:** In the training years school holidays go with more rolls (+22 %) and croissants (+24 %), but in the validation year the effect was smaller. So card 04 guesses too high on holiday days (MAPE 22.3 vs 20.1 %) and is only better on the other days (18.6 vs 19.4 %). About half of the holiday days are in July and August, and the month already covers that. Also, the week 4 effect was calculated including the validation year, so it wasn't a fully fresh test (that would help the card, and it still didn't get better).
+**Alternatives considered:** use it only for rolls and croissants (+0.14 and +0.07 points, still chance); test it on a second validation year (still open).
+**Decided by:** Saikiran (after the review). Team confirms in the decision call.
+
 ## 2026-12-08: Card 08 (Hanif, university lectures): rejected, dropped for now
 **Canvas block:** 9
 **Decision:** Forecast **rejected** by the card's rule (0.23 points better than card 02; the rule needs 0.5). Review finding: **drop for now**. `uni_lectures` is not added to the model.
@@ -18,10 +25,10 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-08: Week 6 cards: who takes which change
 **Canvas block:** 9
-**Decision:** Card 02 is the team's first linear model (shared). One change each on top of the best linear card: **Hanif: university lecture periods (card 08, `issues/08-hanif-add-university-lectures.md`)**. Afifa, Huie and Saikiran: still to choose (their Week 4 features: school holidays = card 04, weekend = card 05; or an interaction such as weekday × product group).
+**Decision:** Card 02 is the team's first linear model (shared). One change each on top of the best linear card: **Hanif: university lecture periods (card 08, `issues/08-hanif-add-university-lectures.md`)**. **Saikiran: school holidays (card 04, `issues/04-saikiran-add-school-holidays.md`)**, rule as in the card: at least 0.5 points better than card 02, no group more than 1 point worse. Afifa and Huie: still to choose (weekend = card 05; or an interaction such as weekday × product group).
 **Reason:** Week 6 task: one card each, recorded here before building.
 **Alternatives considered:** start of month (card 06): no effect in Week 4.
-**Decided by:** Hanif. Teammates add their own lines.
+**Decided by:** Hanif. Teammates add their own lines. Saikiran (2026-12-08): card 04.
 
 ## 2026-12-01: Kaggle uploads use exactly the ids of Kaggle's test file (D12)
 **Canvas block:** 5, 7

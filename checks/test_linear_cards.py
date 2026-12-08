@@ -1,5 +1,6 @@
 """Checks for the linear-model cards (Week 6):
-card 02 (3_Model/card02-linear-regression.ipynb) and card 08, Hanif (3_Model/hanif-university-lectures.ipynb).
+card 02 (3_Model/card02-linear-regression.ipynb), card 08, Hanif (3_Model/hanif-university-lectures.ipynb)
+and card 04, Saikiran (3_Model/saikiran-school-holidays.ipynb).
 
 Sources of truth: the prepared table, card 01's validation rows, an independent refit with numpy
 on training rows only, and metrics recomputed here from the saved predictions.
@@ -23,6 +24,7 @@ CALENDAR_EVENTS = ["is_holiday", "day_before_holiday", "christmas_eve", "new_yea
 CARDS = {
     "card02": {"extra": []},
     "card08_hanif": {"extra": ["uni_lectures"]},
+    "card04_saikiran": {"extra": ["school_holiday"]},
 }
 
 
@@ -30,7 +32,11 @@ CARDS = {
 def prepared():
     data = pd.read_csv(PREP / "prepared_data.csv", parse_dates=["Datum"])
     lectures = pd.read_csv(PREP / "hanif-university-lectures-feature.csv", parse_dates=["Datum"])
-    return data.merge(lectures, on="Datum", how="left", validate="many_to_one")
+    school = pd.read_csv(PREP / "saikiran-school-holidays-feature.csv", parse_dates=["Datum"])
+    merged = data.merge(lectures, on="Datum", how="left", validate="many_to_one")
+    merged = merged.merge(school, on="Datum", how="left", validate="many_to_one")
+    assert len(merged) == len(data) and merged["school_holiday"].notna().all()
+    return merged
 
 
 def _read(name, dates=True):
