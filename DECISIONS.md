@@ -4,10 +4,10 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-08: Card 04 (Saikiran, school holidays): rejected, finding accepted
 **Canvas block:** 9
-**Decision:** Forecast **rejected** by the card's rule: 19.59 % against card 02 at 19.60 % (gain 0.01 points, rule ≥ 0.5; 95 % range −0.68 to +0.66). Review finding: **accept** as a valid negative result. Card 02 stays the weather-free calendar model.
-**Reason:** School holidays go with more rolls (+22 %) and croissants (+24 %) in the training years, but the boost was smaller in the validation year, so the card over-forecasts holiday days (MAPE 22.3 vs 20.1 %) and gains only on the other days (18.6 vs 19.4 %). About half of the holiday days are in July and August, which the month already covers. The Week 4 effect was measured including the validation year, so this was not a fresh test (it would favour the card, and it still did not help).
-**Alternatives considered:** keep it for rolls and croissants only (gains of 0.14 and 0.07 points, within chance); test on a second validation year (open).
-**Decided by:** Saikiran (following the review). Team to confirm in the decision call.
+**Decision:** Forecast **rejected** by the card's rule: 19.59 % vs 19.60 % for card 02, so only 0.01 points better (rule needs 0.5; 95 % range −0.68 to +0.66). Review finding: **accept**, it's a valid negative result. Card 02 stays our weather-free calendar model.
+**Reason:** In the training years school holidays go with more rolls (+22 %) and croissants (+24 %), but in the validation year the effect was smaller. So card 04 guesses too high on holiday days (MAPE 22.3 vs 20.1 %) and is only better on the other days (18.6 vs 19.4 %). About half of the holiday days are in July and August, and the month already covers that. Also, the week 4 effect was calculated including the validation year, so it wasn't a fully fresh test (that would help the card, and it still didn't get better).
+**Alternatives considered:** use it only for rolls and croissants (+0.14 and +0.07 points, still chance); test it on a second validation year (still open).
+**Decided by:** Saikiran (after the review). Team confirms in the decision call.
 
 ## 2026-12-08: Card 08 (Hanif, university lectures): rejected, dropped for now
 **Canvas block:** 9
