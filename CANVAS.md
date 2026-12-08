@@ -105,7 +105,11 @@ Run with `uv run pytest checks/` (42 checks, all passing on 2026-12-01).
 <!-- Experiment cards and their status; best result so far vs. baseline. Link experiments/LOG.md. -->
 - **Baseline (linear regression per group, `2_BaselineModel/baseline-model.ipynb`):** validation MAPE 19.3 % vs. naive "same weekday last week" 22.4 %. Beats naive for 5 of 6 groups, not for rolls (16.2 % vs. 13.7 %). Details in `experiments/LOG.md`.
 - **Experiment cards (Week 5, `issues/`):** 01 average baseline ✅ (22.0 %, accepted after review as the end-to-end pipeline; about as good as naive 22.4 %, not clearly better) · 02 regression with calendar and events · 03 + weather · 04 + school holidays · 05 weekend instead of weekday · 06 + start of month · 08 + university lectures · 07 neural network (Week 8). Cards are a draft for the team to approve.
-- **Best so far:** linear regression (19.3 %). Next: cards 02–06, then main model (`3_Model`).
+- **Week 6 linear cards (`3_Model/`):**
+  - [card 02](issues/02-linear-regression-calendar-events.md), linear regression with calendar, holidays and Kiel Week (no weather): **19.60 %**. Forecast adopted as the weather-free calendar model, finding **accept**. It beats card 01 by 2.44 points, but not the regression with weather (19.31 %).
+  - [card 08 (Hanif)](issues/08-hanif-add-university-lectures.md), card 02 + university lectures: **19.37 %**. Forecast **rejected** (0.23 points < 0.5), finding **drop for now**: within chance, fake dates do almost as well, and it depends on estimated dates.
+  - Other members: one card each (feature or interaction), still to come.
+- **Best so far:** the regression with observed weather (`2_BaselineModel`, 19.31 %, best case), then card 02 (19.60 %, no weather). Next: one card each on top of card 02, then the team decision call.
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

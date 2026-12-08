@@ -2,6 +2,27 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-08: Card 08 (Hanif, university lectures): rejected, dropped for now
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule (0.23 points better than card 02; the rule needs 0.5). Review finding: **drop for now**. `uni_lectures` is not added to the model.
+**Reason:** The gain is within chance (95 % range −0.13 to +0.61 points), and fake dates moved 28 days earlier do almost as well (0.19). It is not consistent across months, and more than half of it comes from 16–31 July 2018, which rests on an estimated semester end. The card's precondition (confirm the estimated dates) was dropped by mistake before the run; it is restored in the card. The validation year was also used in Week 4 to pick the feature. The Week 4 association (about −10 % bread, rolls, croissants on lecture days) still stands as a finding about past sales; it just does not improve the forecast reliably.
+**Alternatives considered:** keep it for its small gain in rolls and croissants (rejected: not distinguishable from chance).
+**Decided by:** Hanif (draft, following the review). Team to confirm in the decision call. Re-open only with confirmed CAU dates, on top of school holidays (card 04), with a rule agreed in advance.
+
+## 2026-12-08: Card 02 (first linear model): adopted as the weather-free calendar model
+**Canvas block:** 9
+**Decision:** Forecast **adopted** by the card's rule: 19.60 % against card 01 at 22.04 % (95 % range of the gain 1.7 to 3.2 points). Review finding: **accept**. It is the base for the Week 6 one-change cards.
+**Reason:** Better than card 01 in five of six groups, reproducible, no leakage, and every Kaggle id predicted. The regression with observed weather (19.31 %) stays better by 0.29 points, so weather adds at most about 0.3 points as a best case; that is card 03's question. The special-day gains are within chance.
+**Alternatives considered:** use the regression with weather as the base (open: weather is observed, not forecast; card 03).
+**Decided by:** Hanif (draft, following the review). Team to confirm.
+
+## 2026-12-08: Week 6 cards: who takes which change
+**Canvas block:** 9
+**Decision:** Card 02 is the team's first linear model (shared). One change each on top of the best linear card: **Hanif: university lecture periods (card 08, `issues/08-hanif-add-university-lectures.md`)**. Afifa, Huie and Saikiran: still to choose (their Week 4 features: school holidays = card 04, weekend = card 05; or an interaction such as weekday × product group).
+**Reason:** Week 6 task: one card each, recorded here before building.
+**Alternatives considered:** start of month (card 06): no effect in Week 4.
+**Decided by:** Hanif. Teammates add their own lines.
+
 ## 2026-12-01: Kaggle uploads use exactly the ids of Kaggle's test file (D12)
 **Canvas block:** 5, 7
 **Decision:** Keep the prepared test year as it is (D6, 1,948 rows), but build every Kaggle upload from the ids in Kaggle's `test.csv` (1,830 rows), in that file's order. The test file lives in `data_private/`, which Git ignores, and is never committed.
