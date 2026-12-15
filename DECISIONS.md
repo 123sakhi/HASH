@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-15: Adopt card 10 (frozen trend) as the best card, overriding its decision rule
+**Canvas block:** 9
+**Decision:** Card 10 (card 02 + trend held at the last training day) is **adopted** as our best card and replaces card 02 as the reference for later cards and for the Kaggle submission. This **overrides** card 10's own decision rule, which rejected it (entry below): the rule was fixed before running and is not changed; this is a deliberate exception, recorded as such.
+**Reason:** Lowest validation MAPE of all cards: 17.93 % vs 19.60 % for card 02 and 22.04 % for card 01 (1.67 points better than card 02, 95 % range 0.72 to 2.63, better in all 2,000 resampled years). Clearly better for rolls (+5.0 points), cakes (+3.0) and croissants (+1.6). It failed the rule only on seasonal bread (−1.32 points, limit 1), which rests on 56 validation rows and is within chance (95 % range −3.12 to +0.31). Bread is −0.94 points, within the limit.
+**Known risks, accepted with this decision:** forecasts are 7 % too low overall and **bread 14 % too low** (card 02: 6 % too low), and too little bread is the costlier direction (block 4). If the decline has stopped, the frozen level stays too low; if sales recover, more so. Not a fully fresh test: the card was written after card 09's validation result was known.
+**Alternatives considered:** keep card 02 as the rule says (safer for bread, 1.67 points worse overall); card 09 full trend (18.38 %, also rejected, larger bread gap); a level adjustment only for rolls, croissants and cakes (new card, not tested).
+**Decided by:** Huie (2026-12-15). To be confirmed by the team in the decision call, where the adopted cards are compared per product group (Week 6 task).
+
 ## 2026-12-15: Card 10 (Huie, frozen trend): rejected, finding accepted
 **Canvas block:** 9
 **Decision:** Forecast **rejected** by the card's rule: 17.93 % vs 19.60 % for card 02, so 1.67 points better (95 % range 0.72 to 2.63), bread −0.94 (within the limit), but seasonal bread −1.32 points (rule allows at most 1). Finding: **accept**. Card 02 stays the best linear card. The rule is applied as written, although card 10 has the lowest MAPE so far and the seasonal bread gap is within chance (56 rows, 95 % range −3.12 to +0.31).
