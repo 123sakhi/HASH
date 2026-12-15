@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-15: Card 10 (Huie, frozen trend): rejected, finding accepted
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule: 17.93 % vs 19.60 % for card 02, so 1.67 points better (95 % range 0.72 to 2.63), bread −0.94 (within the limit), but seasonal bread −1.32 points (rule allows at most 1). Finding: **accept**. Card 02 stays the best linear card. The rule is applied as written, although card 10 has the lowest MAPE so far and the seasonal bread gap is within chance (56 rows, 95 % range −3.12 to +0.31).
+**Reason:** Holding the trend at the last training day keeps the gain for rolls (+5.0), cakes (+3.0) and croissants (+1.6) and removes part of card 09's overshoot, but forecasts are still 7 % too low overall and bread 14 % too low: the decline seems to have stopped in 2017/18. Too little bread is the costlier direction.
+**Alternatives considered:** half trend (19.73 % in the practice years, needs an extra number); recent 2 years only (21.80 %); adopt anyway because the seasonal bread gap is within chance (no: the rule was fixed before running). Open for the team: whether future rules should treat small groups (seasonal bread) differently, and whether a level/trend only for rolls, croissants and cakes is worth a new card (no longer a fresh test on this validation year).
+**Decided by:** Huie (draft). Team confirms in the decision call.
+
 ## 2026-12-15: Card 09 (Huie, time trend): rejected, finding accepted
 **Canvas block:** 9
 **Decision:** Forecast **rejected** by the card's rule: 18.38 % vs 19.60 % for card 02, so 1.22 points better (95 % range 0.05 to 2.42), but bread (−1.63) and seasonal bread (−1.50) are more than 1 point worse (rule allows at most 1). Finding: **accept**. Card 02 stays the best linear card. The rule is applied as written, although the overall MAPE is the lowest so far.
@@ -39,10 +46,10 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-08: Week 6 cards: who takes which change
 **Canvas block:** 9
-**Decision:** Card 02 is the team's first linear model (shared). One change each on top of the best linear card: **Hanif: university lecture periods (card 08, `issues/08-hanif-add-university-lectures.md`)**. **Saikiran: school holidays (card 04, `issues/04-saikiran-add-school-holidays.md`)**, rule as in the card: at least 0.5 points better than card 02, no group more than 1 point worse. **Huie: weekend flag `is_weekend` (D9) added to card 02 (card 05, `issues/05-huie-weekend-instead-of-weekday.md`)**; exact form and decision rule to be fixed in the card before running. **Huie, second card: time trend (card 09, `issues/09-huie-add-trend.md`)**, found by searching the training years only (validation year untouched); rule: at least 0.5 points better than card 02, no group more than 1 point worse. Afifa: still to choose (or an interaction such as weekday × product group).
+**Decision:** Card 02 is the team's first linear model (shared). One change each on top of the best linear card: **Hanif: university lecture periods (card 08, `issues/08-hanif-add-university-lectures.md`)**. **Saikiran: school holidays (card 04, `issues/04-saikiran-add-school-holidays.md`)**, rule as in the card: at least 0.5 points better than card 02, no group more than 1 point worse. **Huie: weekend flag `is_weekend` (D9) added to card 02 (card 05, `issues/05-huie-weekend-instead-of-weekday.md`)**; exact form and decision rule to be fixed in the card before running. **Huie, second card: time trend (card 09, `issues/09-huie-add-trend.md`)**, found by searching the training years only (validation year untouched); rule: at least 0.5 points better than card 02, no group more than 1 point worse. **Huie, third card (after card 09 was rejected): frozen trend (card 10, `issues/10-huie-frozen-trend.md`)**, same rule. Afifa: still to choose (or an interaction such as weekday × product group).
 **Reason:** Week 6 task: one card each, recorded here before building.
 **Alternatives considered:** start of month (card 06): no effect in Week 4.
-**Decided by:** Hanif. Teammates add their own lines. Saikiran (2026-12-08): card 04. Huie (2026-12-15): card 05, and card 09 (trend) as a second card.
+**Decided by:** Hanif. Teammates add their own lines. Saikiran (2026-12-08): card 04. Huie (2026-12-15): card 05, card 09 (trend) as a second card, and card 10 (frozen trend) as the gentler follow-up.
 
 ## 2026-12-01: Kaggle uploads use exactly the ids of Kaggle's test file (D12)
 **Canvas block:** 5, 7

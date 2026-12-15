@@ -2,7 +2,8 @@
 card 02 (3_Model/card02-linear-regression.ipynb), card 08, Hanif (3_Model/hanif-university-lectures.ipynb)
 card 04, Saikiran (3_Model/saikiran-school-holidays.ipynb)
 card 05, Huie (3_Model/huie-weekend.ipynb: is_weekend in place of the weekday columns)
-and card 09, Huie (3_Model/huie-trend.ipynb: + trend, years since 2013-07-01).
+card 09, Huie (3_Model/huie-trend.ipynb: + trend, years since 2013-07-01)
+and card 10, Huie (3_Model/huie-frozen-trend.ipynb: + trend, held at the last training day when forecasting).
 
 Sources of truth: the prepared table, card 01's validation rows, an independent refit with numpy
 on training rows only, and metrics recomputed here from the saved predictions.
@@ -29,6 +30,7 @@ CARDS = {
     "card04_saikiran": {"extra": ["school_holiday"]},
     "card05_huie": {"extra": ["is_weekend"], "weekday": False},
     "card09_huie": {"extra": ["trend"]},
+    "card10_huie": {"extra": ["trend"], "freeze_trend": True},
 }
 
 
@@ -93,6 +95,8 @@ def test_predictions_equal_independent_refit_on_training_rows(card, prepared):
         keep = xf.columns[(xf != 0).any()]
         beta, *_ = np.linalg.lstsq(xf[keep].to_numpy(), np.log(f["Umsatz"].to_numpy()), rcond=None)
         v = val_rows[val_rows["Warengruppe"] == group]
+        if CARDS[card].get("freeze_trend"):  # forecast at the level of the last training day (2017-07-31, all groups)
+            v = v.assign(trend=v["trend"].clip(upper=fit_rows["trend"].max()))
         pred = np.exp(_design(v, extra, weekday)[keep].to_numpy() @ beta)
         expected.update(dict(zip(v["id"], pred)))
     expected = pd.Series(expected).reindex(valid.index)
