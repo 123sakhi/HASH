@@ -1,6 +1,8 @@
 """Checks for the linear-model cards (Week 6):
 card 02 (3_Model/card02-linear-regression.ipynb), card 08, Hanif (3_Model/hanif-university-lectures.ipynb)
-and card 04, Saikiran (3_Model/saikiran-school-holidays.ipynb).
+card 04, Saikiran (3_Model/saikiran-school-holidays.ipynb)
+card 05, Huie (3_Model/huie-weekend.ipynb: is_weekend in place of the weekday columns)
+and card 09, Huie (3_Model/huie-trend.ipynb: + trend, years since 2013-07-01).
 
 Sources of truth: the prepared table, card 01's validation rows, an independent refit with numpy
 on training rows only, and metrics recomputed here from the saved predictions.
@@ -25,6 +27,8 @@ CARDS = {
     "card02": {"extra": []},
     "card08_hanif": {"extra": ["uni_lectures"]},
     "card04_saikiran": {"extra": ["school_holiday"]},
+    "card05_huie": {"extra": ["is_weekend"], "weekday": False},
+    "card09_huie": {"extra": ["trend"]},
 }
 
 
@@ -33,9 +37,12 @@ def prepared():
     data = pd.read_csv(PREP / "prepared_data.csv", parse_dates=["Datum"])
     lectures = pd.read_csv(PREP / "hanif-university-lectures-feature.csv", parse_dates=["Datum"])
     school = pd.read_csv(PREP / "saikiran-school-holidays-feature.csv", parse_dates=["Datum"])
+    weekend = pd.read_csv(PREP / "huie-is_weekend-feature.csv", parse_dates=["Datum"])
     merged = data.merge(lectures, on="Datum", how="left", validate="many_to_one")
     merged = merged.merge(school, on="Datum", how="left", validate="many_to_one")
-    assert len(merged) == len(data) and merged["school_holiday"].notna().all()
+    merged = merged.merge(weekend, on="Datum", how="left", validate="many_to_one")
+    merged["trend"] = (merged["Datum"] - pd.Timestamp("2013-07-01")).dt.days / 365.25
+    assert len(merged) == len(data) and merged["school_holiday"].notna().all() and merged["is_weekend"].notna().all()
     return merged
 
 
@@ -45,11 +52,14 @@ def _read(name, dates=True):
     return pd.read_csv(path, parse_dates=["Datum"] if dates else None)
 
 
-def _design(rows, extra):
-    """Same variables as the notebooks: weekday and month as 0/1 columns (one category left out), events, extras."""
-    weekday = pd.get_dummies(rows["weekday_num"].astype(int), prefix="wd").reindex(columns=[f"wd_{i}" for i in range(1, 7)], fill_value=0)
+def _design(rows, extra, weekday=True):
+    """Same variables as the notebooks: weekday and month as 0/1 columns (one category left out), events, extras.
+    weekday=False leaves the weekday columns out (card 05 uses is_weekend, passed in extra, instead)."""
     month = pd.get_dummies(rows["month"].astype(int), prefix="m").reindex(columns=[f"m_{i}" for i in range(2, 13)], fill_value=0)
-    x = pd.concat([weekday, month, rows[CALENDAR_EVENTS + extra]], axis=1).astype(float)
+    parts = [month]
+    if weekday:
+        parts.insert(0, pd.get_dummies(rows["weekday_num"].astype(int), prefix="wd").reindex(columns=[f"wd_{i}" for i in range(1, 7)], fill_value=0))
+    x = pd.concat(parts + [rows[CALENDAR_EVENTS + extra]], axis=1).astype(float)
     x.insert(0, "const", 1.0)
     return x
 
@@ -73,17 +83,17 @@ def test_predictions_complete_and_positive(card):
 def test_predictions_equal_independent_refit_on_training_rows(card, prepared):
     """No leakage: refit with numpy least squares on rows up to 2017-07-31 only (columns that are all zero
     in a group's training rows are dropped, as a category never seen cannot be learned)."""
-    extra = CARDS[card]["extra"]
+    extra, weekday = CARDS[card]["extra"], CARDS[card].get("weekday", True)
     valid = _read(f"{card}_validation_predictions.csv").set_index("id")
     fit_rows = prepared[(prepared["set"] == "train") & (prepared["Datum"] <= TRAIN_END)]
     val_rows = prepared[prepared["id"].isin(valid.index)]
     expected = {}
     for group, f in fit_rows.groupby("Warengruppe"):
-        xf = _design(f, extra)
+        xf = _design(f, extra, weekday)
         keep = xf.columns[(xf != 0).any()]
         beta, *_ = np.linalg.lstsq(xf[keep].to_numpy(), np.log(f["Umsatz"].to_numpy()), rcond=None)
         v = val_rows[val_rows["Warengruppe"] == group]
-        pred = np.exp(_design(v, extra)[keep].to_numpy() @ beta)
+        pred = np.exp(_design(v, extra, weekday)[keep].to_numpy() @ beta)
         expected.update(dict(zip(v["id"], pred)))
     expected = pd.Series(expected).reindex(valid.index)
     assert np.allclose(valid["pred"], expected, rtol=1e-6)
@@ -107,6 +117,20 @@ def test_coefficient_for_every_feature_in_every_group(card):
     for group in range(1, 6):  # seasonal bread (6) is sold on too few kinds of days for every event
         have = set(coefs.loc[coefs["Warengruppe"] == group, "feature"])
         assert set(features) <= have, (group, set(features) - have)
+
+
+def test_card09_trend_definition(prepared):
+    """trend = 0 on the first day and +1 per 365.25 days (independent of the notebook)."""
+    first = prepared.loc[prepared["Datum"] == pd.Timestamp("2013-07-01"), "trend"]
+    assert (first == 0).all()
+    assert np.isclose(prepared.loc[prepared["Datum"] == pd.Timestamp("2017-07-01"), "trend"].iloc[0], 1461 / 365.25)
+
+
+def test_card05_has_no_weekday_columns():
+    """Card 05 replaces the weekday columns: none may be left, and is_weekend must be there."""
+    features = set(pd.read_csv(OUT / "card05_huie_coefficients.csv")["feature"])
+    assert not {f for f in features if f.startswith("wd_")}
+    assert "is_weekend" in features
 
 
 @pytest.mark.parametrize("card", CARDS)

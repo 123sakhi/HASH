@@ -2,6 +2,20 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-15: Card 09 (Huie, time trend): rejected, finding accepted
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule: 18.38 % vs 19.60 % for card 02, so 1.22 points better (95 % range 0.05 to 2.42), but bread (−1.63) and seasonal bread (−1.50) are more than 1 point worse (rule allows at most 1). Finding: **accept**. Card 02 stays the best linear card. The rule is applied as written, although the overall MAPE is the lowest so far.
+**Reason:** Sales fall over the years (trend per year: bread −4 %, rolls −6 %, croissants −7 %, cakes −5 %), and card 02 misses that (rolls 9 %, cakes 7 % too high). But in 2017/18 the decline was slower, so the straight line overshoots: 9 % too low overall, bread 16 % too low, 22 % too low by July 2018. Too little bread is the costlier direction, and the Kaggle year would extend the line one more year.
+**Alternatives considered:** adopt anyway because of the overall gain (no: the rule was fixed before running and bread matters most); trend only for rolls and cakes, a dampened trend or fitting on recent years only (not tested; each would be a new card with its own rule, and no longer a fully fresh test on this validation year).
+**Decided by:** Huie (draft). Team confirms in the decision call.
+
+## 2026-12-15: Card 05 (Huie, weekend flag instead of weekday): rejected, finding accepted
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule: 20.51 % vs 19.60 % for card 02, so 0.90 points worse (95 % range 0.52 to 1.32 points worse), and bread is 5.13 points worse (rule allows at most 1). Finding: **accept**, a clear negative result. We keep the weekday; card 02 stays the best linear card.
+**Reason:** Saturday and Sunday are very different days for bread (+5 % and −48 % compared with Monday in card 02). One weekend flag averages them, so it forecasts bread 37 % too low on Saturdays and 21 % too high on Sundays. Confectionery and 24/31 Dec look better only because card 02 overestimated Sundays in 2017/18.
+**Alternatives considered:** add `is_weekend` on top of the weekdays (changes nothing, it equals Saturday + Sunday); weekend flag only for groups without a Saturday/Sunday split (not tested, would be a new card with its own rule).
+**Decided by:** Huie (draft). Team confirms in the decision call.
+
 ## 2026-12-08: Card 04 (Saikiran, school holidays): rejected, finding accepted
 **Canvas block:** 9
 **Decision:** Forecast **rejected** by the card's rule: 19.59 % vs 19.60 % for card 02, so only 0.01 points better (rule needs 0.5; 95 % range −0.68 to +0.66). Review finding: **accept**, it's a valid negative result. Card 02 stays our weather-free calendar model.
@@ -25,10 +39,10 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-08: Week 6 cards: who takes which change
 **Canvas block:** 9
-**Decision:** Card 02 is the team's first linear model (shared). One change each on top of the best linear card: **Hanif: university lecture periods (card 08, `issues/08-hanif-add-university-lectures.md`)**. **Saikiran: school holidays (card 04, `issues/04-saikiran-add-school-holidays.md`)**, rule as in the card: at least 0.5 points better than card 02, no group more than 1 point worse. Afifa and Huie: still to choose (weekend = card 05; or an interaction such as weekday × product group).
+**Decision:** Card 02 is the team's first linear model (shared). One change each on top of the best linear card: **Hanif: university lecture periods (card 08, `issues/08-hanif-add-university-lectures.md`)**. **Saikiran: school holidays (card 04, `issues/04-saikiran-add-school-holidays.md`)**, rule as in the card: at least 0.5 points better than card 02, no group more than 1 point worse. **Huie: weekend flag `is_weekend` (D9) added to card 02 (card 05, `issues/05-huie-weekend-instead-of-weekday.md`)**; exact form and decision rule to be fixed in the card before running. **Huie, second card: time trend (card 09, `issues/09-huie-add-trend.md`)**, found by searching the training years only (validation year untouched); rule: at least 0.5 points better than card 02, no group more than 1 point worse. Afifa: still to choose (or an interaction such as weekday × product group).
 **Reason:** Week 6 task: one card each, recorded here before building.
 **Alternatives considered:** start of month (card 06): no effect in Week 4.
-**Decided by:** Hanif. Teammates add their own lines. Saikiran (2026-12-08): card 04.
+**Decided by:** Hanif. Teammates add their own lines. Saikiran (2026-12-08): card 04. Huie (2026-12-15): card 05, and card 09 (trend) as a second card.
 
 ## 2026-12-01: Kaggle uploads use exactly the ids of Kaggle's test file (D12)
 **Canvas block:** 5, 7
