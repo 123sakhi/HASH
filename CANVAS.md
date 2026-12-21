@@ -109,9 +109,12 @@ Run with `uv run pytest checks/` (42 checks, all passing on 2026-12-01).
   - [card 02](issues/02-linear-regression-calendar-events.md), linear regression with calendar, holidays and Kiel Week (no weather): **19.60 %**. Forecast adopted as the weather-free calendar model, finding **accept**. It beats card 01 by 2.44 points, but not the regression with weather (19.31 %).
   - [card 08 (Hanif)](issues/08-hanif-add-university-lectures.md), card 02 + university lectures: **19.37 %**. Forecast **rejected** (0.23 points < 0.5), finding **drop for now**: within chance, fake dates do almost as well, and it depends on estimated dates.
   - [card 04 (Saikiran)](issues/04-saikiran-add-school-holidays.md), card 02 + school holidays: **19.59 %**. Forecast **rejected** (0.01 points < 0.5), finding **accept**: holidays go with more rolls and croissants, but about half of the holiday days are in July/August, which the month already covers, and in 2017/18 the holiday effect was smaller. So the forecast doesn't get better.
-  - Other members (Afifa, Huie): one card each, still to come.
+  - [card 05 (Huie)](issues/05-huie-weekend-instead-of-weekday.md), weekend flag instead of weekday: **20.51 %**. Forecast **rejected**, finding **accept** (bread 5.1 points worse).
+  - [card 09 (Huie)](issues/09-huie-add-trend.md), card 02 + time trend: **18.38 %**. Forecast **rejected** (bread and seasonal bread more than 1 point worse), finding **accept**.
+  - [card 10 (Huie)](issues/10-huie-frozen-trend.md), card 02 + frozen trend: **17.93 %**. Forecast rejected by its rule (seasonal bread −1.32), finding **accept**, then **adopted as best card by Huie (2026-12-15), overriding the rule; team to confirm.** Forecasts bread and croissants about 14 % too low.
+  - Afifa: no card yet.
 - **Kaggle (2026/27 competition, Team 2, public score; a check only, never used to choose):** card 01 19.5 %, card 02 19.0 %.
-- **Best so far:** the regression with observed weather (`2_BaselineModel`, 19.31 %, best case), then card 02 (19.60 %, no weather). Next: one card each on top of card 02, then the team decision call.
+- **Best so far:** card 10 (17.93 %, adopted by Huie, team to confirm), then the regression with observed weather (19.31 %, best case) and card 02 (19.60 %). Card 10 bakes too little bread, rolls and croissants on 64 % of days (card 02: 41 %). If a euro of shortfall costs more than about 1.2× a euro of leftovers, card 02 is cheaper for them (`3_Model/hanif-error-measures.ipynb`, Week 7). Next: the team decision call.
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->
