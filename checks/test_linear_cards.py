@@ -3,7 +3,8 @@ card 02 (3_Model/card02-linear-regression.ipynb), card 08, Hanif (3_Model/hanif-
 card 04, Saikiran (3_Model/saikiran-school-holidays.ipynb)
 card 05, Huie (3_Model/huie-weekend.ipynb: is_weekend in place of the weekday columns)
 card 09, Huie (3_Model/huie-trend.ipynb: + trend, years since 2013-07-01)
-and card 10, Huie (3_Model/huie-frozen-trend.ipynb: + trend, held at the last training day when forecasting).
+card 10, Huie (3_Model/huie-frozen-trend.ipynb: + trend, held at the last training day when forecasting)
+and card 03 (3_Model/card03-weather.ipynb: + observed temperature, cloud cover, wind, precipitation; a best case).
 
 Sources of truth: the prepared table, card 01's validation rows, an independent refit with numpy
 on training rows only, and metrics recomputed here from the saved predictions.
@@ -24,6 +25,7 @@ TRAIN_END = pd.Timestamp("2017-07-31")
 KAGGLE_TEST = ROOT / "data_private" / "kaggle_test.csv"
 
 CALENDAR_EVENTS = ["is_holiday", "day_before_holiday", "christmas_eve", "new_years_eve", "KielerWoche"]
+WEATHER = ["Temperatur", "Bewoelkung", "Windgeschwindigkeit", "precipitation"]
 CARDS = {
     "card02": {"extra": []},
     "card08_hanif": {"extra": ["uni_lectures"]},
@@ -31,6 +33,7 @@ CARDS = {
     "card05_huie": {"extra": ["is_weekend"], "weekday": False},
     "card09_huie": {"extra": ["trend"]},
     "card10_huie": {"extra": ["trend"], "freeze_trend": True},
+    "card03": {"extra": WEATHER},
 }
 
 
@@ -162,3 +165,28 @@ def test_kaggle_values_equal_full_submission(card):
     upload = pd.read_csv(OUT / f"{card}_submission_kaggle.csv")
     full = pd.read_csv(OUT / f"{card}_submission.csv").set_index("id")["Umsatz"]
     assert np.allclose(upload["umsatz"], full.reindex(upload["id"]).to_numpy())
+
+
+def test_card03_weather_complete_and_filled_days_flagged(prepared):
+    """Card 03: no missing weather value in validation or test rows; filled days carry weather_filled (D2);
+    precipitation is 0/1 (D3)."""
+    rows = prepared[(prepared["Datum"] > TRAIN_END)]
+    assert rows[WEATHER].notna().all().all(), "missing weather in validation or test rows"
+    assert set(prepared["weather_filled"].unique()) <= {0, 1, True, False}
+    assert set(prepared["precipitation"].unique()) <= {0, 1}
+    days = prepared.drop_duplicates("Datum")
+    assert 0 < days["weather_filled"].astype(int).sum() <= 40, "D2 expects only a few filled days"
+
+
+def test_card03_weather_matches_raw_file(prepared):
+    """weather_filled is 1 exactly on days where the raw wetter.csv lacks temperature, cloud cover or wind,
+    and on all other days the three values equal the raw file (D2)."""
+    cols = ["Temperatur", "Bewoelkung", "Windgeschwindigkeit"]
+    raw = pd.read_csv("https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/wetter.csv",
+                      parse_dates=["Datum"])
+    days = prepared.drop_duplicates("Datum").merge(raw[["Datum"] + cols], on="Datum", how="left", suffixes=("", "_raw"))
+    filled = days["weather_filled"].astype(bool)
+    raw_missing = days[[c + "_raw" for c in cols]].isna().any(axis=1)
+    assert (filled == raw_missing).all(), "weather_filled does not match the raw file"
+    for c in cols:
+        assert np.allclose(days.loc[~filled, c], days.loc[~filled, c + "_raw"]), c

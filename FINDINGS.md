@@ -10,8 +10,8 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - ✅ Week 5: a list of 8 experiments (`issues/`); the first and simplest one is built and is off by 22.0 % on average (it also makes the Kaggle file); review lab done (9 planted errors found, one check each, in `05_time_series/`); Kaggle test file downloaded and checked (1,830 ids, all covered by our forecast; closed days and seasonal bread outside 1 Nov to 28 Dec are not in it); first Kaggle score for card 01: public 19.5 %, private 17.9 % (validation 22.0 %), on last year's competition by mistake; resubmitted to the 2026/27 competition as Team 2 on 8 Dec: public 19.5 %
 - ✅ Week 6: first linear model (card 02, 19.6 %, adopted; Kaggle public 19.0 % vs card 01 19.5 %); Hanif's card 08 (university lectures) rejected and dropped for now; Kaggle Team 2 formed
 - ✅ Week 6 cards: 04 (Saikiran, school holidays, rejected), 05/09/10 (Huie: weekend flag, trend, frozen trend; card 10 adopted by Huie as best card, 17.9 %, team to confirm)
-- 🔄 Week 7: error measures vs the bakery's costs (`3_Model/hanif-error-measures.ipynb`), README section for the operations manager (draft), planted-leak test: a random split on a throwaway copy of card 02 was caught by both the review (blocking; it made the score look 1.35 points too good) and two checks; the copy was deleted (`05_time_series/week7_planted_leak_review.md`)
-- ⏳ Next: the team decision call (card 10 or card 02, given the bakery's cost of shortfalls), Afifa's card, Week 7 extra variables, Week 8 neural network
+- 🔄 Week 7: error measures vs the bakery's costs (`3_Model/hanif-error-measures.ipynb`), card 03 weather (19.3 %, rejected), README section for the operations manager (draft), planted-leak test: a random split on a throwaway copy of card 02 was caught by both the review (blocking; it made the score look 1.35 points too good) and two checks; the copy was deleted (`05_time_series/week7_planted_leak_review.md`)
+- ⏳ Next: the team decision call (card 10 or card 02, given the bakery's cost of shortfalls), Afifa's card, Week 8 neural network
 - ⬜ Presentation
 
 ## Week by week (one line per week)
@@ -22,6 +22,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Week 5:** Our simplest forecast (average of the same weekday and month) is off by 22 % on average, about as good as "same as last week" (22.4 %; the difference is within chance) but worse than our regression (19.3 %).
 - **Week 6:** A linear model with weekday, month, holidays and Kiel Week is off by 19.6 % on average, clearly better than "the usual for this weekday and month" (22.0 %), but weather would still add about 0.3 points; adding university lecture days does not reliably help.
 - **Week 7:** The model with the lowest error (card 10, 17.9 %) bakes too little bread, rolls and croissants on almost two of three days; if a sold-out shelf costs more than about 1.2 times as much as leftovers, the simpler card 02 is the cheaper forecast.
+- **Week 7 (weather):** Knowing the real weather makes the forecast only a little better (19.3 % instead of 19.6 %): rainy days go with about 6 % less bread, warm days with a few more rolls and fewer cakes. That is too small to keep by our rule, and with a weather forecast it would be smaller still.
 
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
 - Bread **17.5** / 26.5 · Rolls 16.2 / **13.7** · Croissants **19.2** / 21.4 · Confectionery **23.3** / 26.4 · Cakes **16.1** / 19.9 · Seasonal bread **46.3** / 48.4
