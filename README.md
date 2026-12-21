@@ -30,6 +30,20 @@ Regression
 4.  [**Model Definition and Evaluation**](3_Model/)
 5.  [**Presentation**](4_Presentation/README.md)
 
+## For the operations manager
+
+*Draft by Hanif (2026-12-21), for the team to agree in the decision call. Week 6 asks for three sentences, Week 7 for one paragraph on the error measure.*
+
+**What drives sales:** the weekday matters most (on Sundays bread sells about half as much as on a Monday, while rolls and confectionery sell more), followed by the season (rolls and croissants peak in summer) and a few special days (New Year's Eve brings about eight times the usual cakes, and Kiel Week about a fifth more rolls and croissants). **How much better than "the usual":** our best model is off by about 18 % on a typical day, against 22 % for "the usual for this weekday and month", so roughly a fifth fewer errors. **What the data cannot tell us:** why sales fell in 2015/16, what was baked or thrown away (we only see what was sold), and whether the sales level will keep falling.
+
+| Forecast | Validation MAPE 2017/18 | Kaggle public |
+|---|---|---|
+| Card 01: "the usual" (average per product group, weekday and month) | 22.0 % | 19.5 % |
+| Card 02: linear model (weekday, month, holidays, Kiel Week) | 19.6 % | 19.0 % |
+| Card 10: card 02 + frozen trend (best so far; team to confirm) | 17.9 % | not yet submitted |
+
+**Which error measure we use, and why:** we compare forecasts mainly by MAPE, the average percentage error. Kaggle scores with it, and it treats small and large products fairly. Next to it we report the error in euros (MAE), and for bread, rolls and croissants we check in which direction a forecast misses. A morning without rolls loses sales and customers, while leftover bread loses only its baking cost, so a forecast that is often too low is worse than its MAPE suggests. This matters for our two best models: card 10 has the lowest MAPE, but it bakes too little bread, rolls and croissants on 64 % of days (card 02: 41 %). If a euro of missed sales costs the bakery more than about 1.2 times a euro of leftovers, card 02 is the cheaper forecast for these products. *The cost ratio is an assumption for the team and the bakery to agree on.* Details: `3_Model/hanif-error-measures.ipynb`.
+
 ## Split and checks
 
 We forecast a full year ahead without knowing any recent sales, so the data is split **by time, never at random**: the model learns from 1 July 2013 to 31 July 2017 and is evaluated on the following year, 1 August 2017 to 31 July 2018. That validation year has the same length and season as the Kaggle test year (August 2018 to July 2019), so its score is a fair preview of the Kaggle score. A random split would let the model see days from the same weeks it is tested on and would make it look better than it is. All model choices use the validation year only; the test year is predicted once, after the final model is chosen, by refitting on all training data. Automated checks (`uv run pytest checks/`) confirm that the validation set is exactly that year, that every validation row and every test id gets exactly one prediction, that predictions can be recomputed from training rows alone (no leakage), and that the reported MAPE matches a recalculation from the saved predictions.
