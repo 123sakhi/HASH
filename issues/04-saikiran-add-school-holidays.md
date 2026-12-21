@@ -18,5 +18,8 @@ Same checks as card 02 in `checks/test_linear_cards.py` (card `card04_saikiran`)
 ## Blocked by
 02
 
+## Kaggle (recorded 2026-12-21)
+Public score **0.180**, the team's best upload so far.
+
 ## Status (2026-12-08)
 Done once. Forecast **rejected**: 19.59 % vs 19.60 % for card 02, so only 0.01 points better (rule needs 0.5). Review finding: **accept**, it's a real result, just a negative one (`3_Model/card04_saikiran_review_report.md`).

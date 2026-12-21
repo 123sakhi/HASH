@@ -40,9 +40,10 @@ Regression
 |---|---|---|
 | Card 01: "the usual" (average per product group, weekday and month) | 22.0 % | 19.5 % |
 | Card 02: linear model (weekday, month, holidays, Kiel Week) | 19.6 % | 19.0 % |
+| Card 04 (Saikiran): card 02 + school holidays | 19.6 % | **18.0 %** |
 | Card 10: card 02 + frozen trend | 17.9 % | not submitted |
 | Card 11: the team's first final model (card 10 + weather + school holidays) | 17.6 % | about 20 % |
-| **Card 12: card 11 without the trend, at last year's level** | **17.6 %** | **18.6 %** |
+| **Card 12: card 11 without the trend, at last year's level** | **17.6 %** | 18.6 % |
 
 **Too little bread, and how to fix it:** our forecasts aim at a typical day, so each fresh product comes out too low on about half of the days, and bread sales are rising again. For the bakery we suggest baking the forecast **plus a small margin** for bread, rolls and croissants (card 13). If running out costs twice as much as leftovers, that is about +6 % for bread and +10 % for croissants. In two of three test years it cut the cost by about 8 %, mostly for bread and croissants; in a year when sales fell, it cost more, and that only shows afterwards. The Kaggle file stays without the margin.
 

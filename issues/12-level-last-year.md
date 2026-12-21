@@ -32,4 +32,4 @@ Linear-card checks in `checks/test_linear_cards.py`, with the level shift recomp
 11
 
 ## Status (2026-12-21)
-Done once (Hanif). Validation 17.64 %, a tie with card 11 (+0.00 points, 95 % range −0.38 to +0.37); slightly worse than card 11 in both practice years; clearly better than card 02. Review: **accept**. A bet that sales stopped falling. **Kaggle public 0.186 (2026-12-21), our best.**
+Done once (Hanif). Validation 17.64 %, a tie with card 11 (+0.00 points, 95 % range −0.38 to +0.37); slightly worse than card 11 in both practice years; clearly better than card 02. Review: **accept**. A bet that sales stopped falling. **Kaggle public 0.186 (2026-12-21)**, second to card 04 (0.180).
