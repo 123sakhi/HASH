@@ -113,9 +113,10 @@ Run with `uv run pytest checks/` (42 checks, all passing on 2026-12-01).
   - [card 09 (Huie)](issues/09-huie-add-trend.md), card 02 + time trend: **18.38 %**. Forecast **rejected** (bread and seasonal bread more than 1 point worse), finding **accept**.
   - [card 10 (Huie)](issues/10-huie-frozen-trend.md), card 02 + frozen trend: **17.93 %**. Forecast rejected by its rule (seasonal bread −1.32), finding **accept**, then **adopted as best card by Huie (2026-12-15), overriding the rule; team to confirm.** Forecasts bread and croissants about 14 % too low.
   - [card 03 (Hanif)](issues/03-add-weather.md), card 02 + observed weather (best case): **19.31 %**. Forecast **rejected** (0.29 points < 0.5, but probably real: 95 % range 0.01 to 0.56). On card 10 weather adds 0.19 points and does not fix the bread shortfall.
+  - [card 11 (team)](issues/11-final-model.md), **the team's final model** (decision call 2026-12-21): card 02 + weather + school holiday + frozen trend: **17.64 %**. About as good as card 10 (gain within chance), clearly better than card 02; bread about 13 % too low. Review **accept**. Kaggle score to add.
   - Afifa: no card yet.
 - **Kaggle (2026/27 competition, Team 2, public score; a check only, never used to choose):** card 01 19.5 %, card 02 19.0 %.
-- **Best so far:** card 10 (17.93 %, adopted by Huie, team to confirm), then card 03 with observed weather (19.31 %, best case, rejected) and card 02 (19.60 %). Card 10 bakes too little bread, rolls and croissants on 64 % of days (card 02: 41 %). If a euro of shortfall costs more than about 1.2× a euro of leftovers, card 02 is cheaper for them (`3_Model/hanif-error-measures.ipynb`, Week 7). Next: the team decision call.
+- **Best so far:** card 11, the team's final model (17.64 %; not a fresh test), then card 10 (17.93 %) and card 02 (19.60 %). Cards 10 and 11 bake too little bread, rolls and croissants on about 63–64 % of days (card 02: 41 %). If a euro of shortfall costs more than about 1.2× a euro of leftovers, card 02 is cheaper for them (`3_Model/hanif-error-measures.ipynb`, Week 7).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

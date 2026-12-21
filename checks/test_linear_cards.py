@@ -4,7 +4,8 @@ card 04, Saikiran (3_Model/saikiran-school-holidays.ipynb)
 card 05, Huie (3_Model/huie-weekend.ipynb: is_weekend in place of the weekday columns)
 card 09, Huie (3_Model/huie-trend.ipynb: + trend, years since 2013-07-01)
 card 10, Huie (3_Model/huie-frozen-trend.ipynb: + trend, held at the last training day when forecasting)
-and card 03 (3_Model/card03-weather.ipynb: + observed temperature, cloud cover, wind, precipitation; a best case).
+card 03 (3_Model/card03-weather.ipynb: + observed temperature, cloud cover, wind, precipitation; a best case)
+and card 11 (3_Model/card11-final-model.ipynb: the team's final model, + weather, school holiday and frozen trend).
 
 Sources of truth: the prepared table, card 01's validation rows, an independent refit with numpy
 on training rows only, and metrics recomputed here from the saved predictions.
@@ -34,6 +35,7 @@ CARDS = {
     "card09_huie": {"extra": ["trend"]},
     "card10_huie": {"extra": ["trend"], "freeze_trend": True},
     "card03": {"extra": WEATHER},
+    "card11": {"extra": WEATHER + ["school_holiday", "trend"], "freeze_trend": True},
 }
 
 

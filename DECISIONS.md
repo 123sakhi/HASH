@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-21: Final model (card 11): weekday, month, events, weather, school holiday, frozen trend
+**Canvas block:** 9
+**Decision:** The team's model for the Kaggle submission is card 11: card 02 (weekday, month, public holiday, day before holiday, 24/31 Dec, Kiel Week) + observed weather + school holiday + trend held at the last training day. This confirms card 10's adoption (2026-12-15). Weather and school holiday are kept as a **deliberate exception**, although both failed their own cards' rules (cards 03 and 04).
+**Reason:** Best validation MAPE so far, 17.64 % (card 10: 17.93 %, card 02: 19.60 %). The gain over card 10 is within chance (95 % range −0.21 to +0.79), over card 02 it is clear (1.09 to 2.85). Review: **accept**. The team's first list left out the events; without them the error on holidays rises from about 17 % to 45 %, so they were added back. The frozen trend is used, not the full trend, which overshoots (card 09).
+**Known risks, accepted with this decision:** bread about 13 % and croissants about 12 % too low; fresh goods too low on 63 % of days. Fine for Kaggle (MAPE only), but for the bakery card 02 is cheaper if a shortfall costs more than about 1.2× a leftover (Week 7). Not a fresh test: the variables were chosen after the validation results were known. Weather is observed, so a best case.
+**Alternatives considered:** the team's first list without events (18.30 %, rejected: holidays 45 %); without school holiday (17.74 %); card 10 alone (17.93 %); card 02 for the bakery (kept as the safer option for fresh goods, to be discussed for the presentation).
+**Decided by:** Team HASH (decision call, 2026-12-21).
+
 ## 2026-12-21: Card 03 (Hanif, observed weather): rejected
 **Canvas block:** 9
 **Decision:** Forecast **rejected** by the card's rule: 19.31 % vs 19.60 % for card 02, so 0.29 points better (95 % range 0.01 to 0.56; the rule needs 0.5), and no group is more than 1 point worse. Weather is not added to the model.

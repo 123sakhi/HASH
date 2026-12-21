@@ -11,7 +11,8 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - ✅ Week 6: first linear model (card 02, 19.6 %, adopted; Kaggle public 19.0 % vs card 01 19.5 %); Hanif's card 08 (university lectures) rejected and dropped for now; Kaggle Team 2 formed
 - ✅ Week 6 cards: 04 (Saikiran, school holidays, rejected), 05/09/10 (Huie: weekend flag, trend, frozen trend; card 10 adopted by Huie as best card, 17.9 %, team to confirm)
 - 🔄 Week 7: error measures vs the bakery's costs (`3_Model/hanif-error-measures.ipynb`), card 03 weather (19.3 %, rejected), README section for the operations manager (draft), planted-leak test: a random split on a throwaway copy of card 02 was caught by both the review (blocking; it made the score look 1.35 points too good) and two checks; the copy was deleted (`05_time_series/week7_planted_leak_review.md`)
-- ⏳ Next: the team decision call (card 10 or card 02, given the bakery's cost of shortfalls), Afifa's card, Week 8 neural network
+- ✅ Decision call (2026-12-21): final model card 11 (17.6 %, about as good as card 10), Kaggle file ready
+- ⏳ Next: Afifa's card, Week 8 neural network
 - ⬜ Presentation
 
 ## Week by week (one line per week)
@@ -23,6 +24,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Week 6:** A linear model with weekday, month, holidays and Kiel Week is off by 19.6 % on average, clearly better than "the usual for this weekday and month" (22.0 %), but weather would still add about 0.3 points; adding university lecture days does not reliably help.
 - **Week 7:** The model with the lowest error (card 10, 17.9 %) bakes too little bread, rolls and croissants on almost two of three days; if a sold-out shelf costs more than about 1.2 times as much as leftovers, the simpler card 02 is the cheaper forecast.
 - **Week 7 (weather):** Knowing the real weather makes the forecast only a little better (19.3 % instead of 19.6 %): rainy days go with about 6 % less bread, warm days with a few more rolls and fewer cakes. That is too small to keep by our rule, and with a weather forecast it would be smaller still.
+- **Week 7 (final model):** The team's model (weekday, month, special days, weather, school holidays and the sales trend) is off by 17.6 % on average, our best so far, but it still plans about 13 % too little bread.
 
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
 - Bread **17.5** / 26.5 · Rolls 16.2 / **13.7** · Croissants **19.2** / 21.4 · Confectionery **23.3** / 26.4 · Cakes **16.1** / 19.9 · Seasonal bread **46.3** / 48.4
