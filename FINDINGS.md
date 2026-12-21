@@ -26,6 +26,7 @@ Short overview at the top; full numbers in the collapsed notes at the bottom (ne
 - **Week 7 (weather):** Knowing the real weather makes the forecast only a little better (19.3 % instead of 19.6 %): rainy days go with about 6 % less bread, warm days with a few more rolls and fewer cakes. That is too small to keep by our rule, and with a weather forecast it would be smaller still.
 - **Week 7 (final model):** The team's model (weekday, month, special days, weather, school holidays and the sales trend) is off by 17.6 % on average, our best so far, but it still plans about 13 % too little bread.
 - **Week 7 (Kaggle check):** On the new year our final model did worse on Kaggle (about 20 %) than the simpler models, probably because it assumed sales would keep falling. A version that assumes "same level as last year" (card 12) is just as good on our data and is the one we submit.
+- **Week 7 (too little bread):** Our forecasts aim at a typical day, so each fresh product is short on about half of the days, and bread sales are rising again. Baking a little more (bread about +6 %, croissants +10 %) lowered the bakery's cost by about 8 % in two of three test years, if running out costs twice as much as leftovers. In a year when sales fell, it cost more, and that only shows afterwards.
 
 ## Baseline results (validation year 2017-08 to 2018-07, MAPE regression / naive)
 - Bread **17.5** / 26.5 · Rolls 16.2 / **13.7** · Croissants **19.2** / 21.4 · Confectionery **23.3** / 26.4 · Cakes **16.1** / 19.9 · Seasonal bread **46.3** / 48.4

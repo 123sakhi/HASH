@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-21: Bakery plan = forecast × small safety margin for fresh goods (card 13)
+**Canvas block:** 4, 9
+**Decision:** For the bakery, suggest a baking plan of card 12's forecast (bread level from the last 6 months) × a small margin per fresh product (rule B: from the spread of the model's own errors), sized by the cost ratio k. A year with falling sales makes the margin costly, and it only shows afterwards. Kaggle keeps the forecast without margin (card 12).
+**Reason:** Forecasts are short on about half of the product-days by design (log regression aims at the typical day) and bread is rising again. In three honest test years, rule B at k = 2 changed the cost by +17 / −8 / −8 % (2015/16 / 2016/17 / 2017/18). It loses in the year sales fell 13 %.
+**Alternatives considered:** rule A, margins from last year's actual ÷ forecast (+26 / +22 / −10 %, rejected: only works if sales keep moving the same way); no margin; card 02 as the bakery model.
+**Open:** k is the bakery's to set; k = 2 as a working assumption. First version of this card: review **redo** (one pair of years, overclaimed); second version: review **accept**. Rule B was chosen after seeing the three test years. Rolls benefit little; the team may leave them without a margin.
+**Decided by:** Hanif (draft). Team confirms.
+
 ## 2026-12-21: Card 12 (Hanif): fix for card 11's Kaggle score, to submit
 **Canvas block:** 9
 **Decision:** Submit card 12 (card 11 without trend, each group's level set to its last 365 training days) to Kaggle. Keep card 11 on record.
