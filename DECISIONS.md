@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-21: Card 03 (Hanif, observed weather): rejected
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule: 19.31 % vs 19.60 % for card 02, so 0.29 points better (95 % range 0.01 to 0.56; the rule needs 0.5), and no group is more than 1 point worse. Weather is not added to the model.
+**Reason:** The gain is small (better in 98 % of resampled years, 8 of 12 months) and rests mostly on seasonal bread (+3.0 points, 56 rows); without it, 0.21 points (95 % range −0.04 to 0.44). With yesterday's weather instead of the observed one, 0.20 points. Review: **accept**. It is a best case, because observed weather is not known the evening before. On card 10 it adds 0.19 points and does not fix the bread shortfall (side check).
+**Alternatives considered:** add weather anyway as a best case (would be a deliberate exception, as with card 10; team's call); weather only for rolls and croissants (not tested, a new card).
+**Decided by:** Hanif (draft). Team confirms in the decision call.
+
 ## 2026-12-15: Adopt card 10 (frozen trend) as the best card, overriding its decision rule
 **Canvas block:** 9
 **Decision:** Card 10 (card 02 + trend held at the last training day) is **adopted** as our best card and replaces card 02 as the reference for later cards and for the Kaggle submission. This **overrides** card 10's own decision rule, which rejected it (entry below): the rule was fixed before running and is not changed; this is a deliberate exception, recorded as such.
