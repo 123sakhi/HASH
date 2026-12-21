@@ -2,6 +2,30 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-12-21: Bakery plan = forecast × small safety margin for fresh goods (card 13)
+**Canvas block:** 4, 9
+**Decision:** For the bakery, suggest a baking plan of card 12's forecast (bread level from the last 6 months) × a small margin per fresh product (rule B: from the spread of the model's own errors), sized by the cost ratio k. A year with falling sales makes the margin costly, and it only shows afterwards. Kaggle keeps the forecast without margin (card 12).
+**Reason:** Forecasts are short on about half of the product-days by design (log regression aims at the typical day) and bread is rising again. In three honest test years, rule B at k = 2 changed the cost by +17 / −8 / −8 % (2015/16 / 2016/17 / 2017/18). It loses in the year sales fell 13 %.
+**Alternatives considered:** rule A, margins from last year's actual ÷ forecast (+26 / +22 / −10 %, rejected: only works if sales keep moving the same way); no margin; card 02 as the bakery model.
+**Open:** k is the bakery's to set; k = 2 as a working assumption. First version of this card: review **redo** (one pair of years, overclaimed); second version: review **accept**. Rule B was chosen after seeing the three test years. Rolls benefit little; the team may leave them without a margin.
+**Decided by:** Hanif (draft). Team confirms.
+
+## 2026-12-21: Card 12 (Hanif): fix for card 11's Kaggle score, to submit
+**Canvas block:** 9
+**Decision:** Submit card 12 (card 11 without trend, each group's level set to its last 365 training days) to Kaggle. Keep card 11 on record.
+**Reason:** Card 11 scored about 0.20 on Kaggle's public board, worse than card 02 (0.19043) and Saikiran's card 04. Its upload file is correct; the likely cause is the frozen trend, which forecasts the Kaggle year 4–9 % below the 2017/18 level. Card 12 ties card 11 in validation (17.64 %) and does not assume a continued decline. Review: **accept**.
+**Known risks:** chosen after seeing a public Kaggle score (risk of fitting the public board; upload once). Slightly worse than card 11 in both practice years, when sales were still falling. Bread still 9.5 % too low in validation.
+**Alternatives considered:** card 11 without trend (19.32 %); trend re-anchored to the last year (17.51 %, assumes a continued decline); card 04 / card 02 (best on Kaggle so far, 1.95 points worse in validation).
+**Decided by:** Hanif (draft). Team confirms; the team chooses the two final Kaggle submissions.
+
+## 2026-12-21: Final model (card 11): weekday, month, events, weather, school holiday, frozen trend
+**Canvas block:** 9
+**Decision:** The team's model for the Kaggle submission is card 11: card 02 (weekday, month, public holiday, day before holiday, 24/31 Dec, Kiel Week) + observed weather + school holiday + trend held at the last training day. This confirms card 10's adoption (2026-12-15). Weather and school holiday are kept as a **deliberate exception**, although both failed their own cards' rules (cards 03 and 04).
+**Reason:** Best validation MAPE so far, 17.64 % (card 10: 17.93 %, card 02: 19.60 %). The gain over card 10 is within chance (95 % range −0.21 to +0.79), over card 02 it is clear (1.09 to 2.85). Review: **accept**. The team's first list left out the events; without them the error on holidays rises from about 17 % to 45 %, so they were added back. The frozen trend is used, not the full trend, which overshoots (card 09).
+**Known risks, accepted with this decision:** bread about 13 % and croissants about 12 % too low; fresh goods too low on 63 % of days. Fine for Kaggle (MAPE only), but for the bakery card 02 is cheaper if a shortfall costs more than about 1.2× a leftover (Week 7). Not a fresh test: the variables were chosen after the validation results were known. Weather is observed, so a best case.
+**Alternatives considered:** the team's first list without events (18.30 %, rejected: holidays 45 %); without school holiday (17.74 %); card 10 alone (17.93 %); card 02 for the bakery (kept as the safer option for fresh goods, to be discussed for the presentation).
+**Decided by:** Team HASH (decision call, 2026-12-21).
+
 ## 2026-12-21: Card 03 (Hanif, observed weather): rejected
 **Canvas block:** 9
 **Decision:** Forecast **rejected** by the card's rule: 19.31 % vs 19.60 % for card 02, so 0.29 points better (95 % range 0.01 to 0.56; the rule needs 0.5), and no group is more than 1 point worse. Weather is not added to the model.

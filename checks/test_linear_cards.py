@@ -4,7 +4,9 @@ card 04, Saikiran (3_Model/saikiran-school-holidays.ipynb)
 card 05, Huie (3_Model/huie-weekend.ipynb: is_weekend in place of the weekday columns)
 card 09, Huie (3_Model/huie-trend.ipynb: + trend, years since 2013-07-01)
 card 10, Huie (3_Model/huie-frozen-trend.ipynb: + trend, held at the last training day when forecasting)
-and card 03 (3_Model/card03-weather.ipynb: + observed temperature, cloud cover, wind, precipitation; a best case).
+card 03 (3_Model/card03-weather.ipynb: + observed temperature, cloud cover, wind, precipitation; a best case)
+card 11 (3_Model/card11-final-model.ipynb: the team's final model, + weather, school holiday and frozen trend)
+and card 12 (3_Model/card12-level-last-year.ipynb: card 11 without trend; each group's level shifted to fit the last 365 training days).
 
 Sources of truth: the prepared table, card 01's validation rows, an independent refit with numpy
 on training rows only, and metrics recomputed here from the saved predictions.
@@ -34,6 +36,8 @@ CARDS = {
     "card09_huie": {"extra": ["trend"]},
     "card10_huie": {"extra": ["trend"], "freeze_trend": True},
     "card03": {"extra": WEATHER},
+    "card11": {"extra": WEATHER + ["school_holiday", "trend"], "freeze_trend": True},
+    "card12": {"extra": WEATHER + ["school_holiday"], "anchor_last_year": True},
 }
 
 
@@ -100,7 +104,11 @@ def test_predictions_equal_independent_refit_on_training_rows(card, prepared):
         v = val_rows[val_rows["Warengruppe"] == group]
         if CARDS[card].get("freeze_trend"):  # forecast at the level of the last training day (2017-07-31, all groups)
             v = v.assign(trend=v["trend"].clip(upper=fit_rows["trend"].max()))
-        pred = np.exp(_design(v, extra, weekday)[keep].to_numpy() @ beta)
+        shift = 0.0
+        if CARDS[card].get("anchor_last_year"):  # mean log residual over the last 365 training days of this group
+            last = f[f["Datum"] > TRAIN_END - pd.Timedelta(days=365)]
+            shift = np.mean(np.log(last["Umsatz"].to_numpy()) - _design(last, extra, weekday)[keep].to_numpy() @ beta)
+        pred = np.exp(_design(v, extra, weekday)[keep].to_numpy() @ beta + shift)
         expected.update(dict(zip(v["id"], pred)))
     expected = pd.Series(expected).reindex(valid.index)
     assert np.allclose(valid["pred"], expected, rtol=1e-6)

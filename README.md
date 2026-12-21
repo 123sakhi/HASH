@@ -40,7 +40,11 @@ Regression
 |---|---|---|
 | Card 01: "the usual" (average per product group, weekday and month) | 22.0 % | 19.5 % |
 | Card 02: linear model (weekday, month, holidays, Kiel Week) | 19.6 % | 19.0 % |
-| Card 10: card 02 + frozen trend (best so far; team to confirm) | 17.9 % | not yet submitted |
+| Card 10: card 02 + frozen trend | 17.9 % | not submitted |
+| Card 11: the team's first final model (card 10 + weather + school holidays) | 17.6 % | about 20 % |
+| **Card 12: card 11 without the trend, at last year's level** | **17.6 %** | to be added |
+
+**Too little bread, and how to fix it:** our forecasts aim at a typical day, so each fresh product comes out too low on about half of the days, and bread sales are rising again. For the bakery we suggest baking the forecast **plus a small margin** for bread, rolls and croissants (card 13). If running out costs twice as much as leftovers, that is about +6 % for bread and +10 % for croissants. In two of three test years it cut the cost by about 8 %, mostly for bread and croissants; in a year when sales fell, it cost more, and that only shows afterwards. The Kaggle file stays without the margin.
 
 **Which error measure we use, and why:** we compare forecasts mainly by MAPE, the average percentage error. Kaggle scores with it, and it treats small and large products fairly. Next to it we report the error in euros (MAE), and for bread, rolls and croissants we check in which direction a forecast misses. A morning without rolls loses sales and customers, while leftover bread loses only its baking cost, so a forecast that is often too low is worse than its MAPE suggests. This matters for our two best models: card 10 has the lowest MAPE, but it bakes too little bread, rolls and croissants on 64 % of days (card 02: 41 %). If a euro of missed sales costs the bakery more than about 1.2 times a euro of leftovers, card 02 is the cheaper forecast for these products. *The cost ratio is an assumption for the team and the bakery to agree on.* Details: `3_Model/hanif-error-measures.ipynb`.
 
