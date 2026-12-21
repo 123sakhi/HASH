@@ -114,11 +114,11 @@ Run with `uv run pytest checks/` (42 checks, all passing on 2026-12-01).
   - [card 10 (Huie)](issues/10-huie-frozen-trend.md), card 02 + frozen trend: **17.93 %**. Forecast rejected by its rule (seasonal bread −1.32), finding **accept**, then **adopted as best card by Huie (2026-12-15), overriding the rule; team to confirm.** Forecasts bread and croissants about 14 % too low.
   - [card 03 (Hanif)](issues/03-add-weather.md), card 02 + observed weather (best case): **19.31 %**. Forecast **rejected** (0.29 points < 0.5, but probably real: 95 % range 0.01 to 0.56). On card 10 weather adds 0.19 points and does not fix the bread shortfall.
   - [card 11 (team)](issues/11-final-model.md), **the team's final model** (decision call 2026-12-21): card 02 + weather + school holiday + frozen trend: **17.64 %**. About as good as card 10 (gain within chance), clearly better than card 02; bread about 13 % too low. Review **accept**. Kaggle public about 0.20, worse than card 02 (likely cause: the trend forecasts the Kaggle year below the 2017/18 level).
-  - [card 12 (Hanif)](issues/12-level-last-year.md), card 11 without trend, level set to the last year: **17.64 %** (tie with card 11; slightly worse in the practice years). A bet that sales stopped falling. Review **accept**. Kaggle score to add.
+  - [card 12 (Hanif)](issues/12-level-last-year.md), card 11 without trend, level set to the last year: **17.64 %** (tie with card 11; slightly worse in the practice years). A bet that sales stopped falling. Review **accept**. **Kaggle public 0.186, our best.**
   - [card 13 (Hanif)](issues/13-bakery-plan.md), **baking plan** = forecast × small margin for bread, rolls and croissants (not for Kaggle). Three test years at k = 2: cost +17 / −8 / −8 %; it loses when sales fall (2015/16).
   - Afifa: no card yet.
-- **Kaggle (2026/27 competition, Team 2, public score; a check only, never used to choose):** card 01 19.5 %, card 02 19.0 %.
-- **Best so far:** in validation, cards 11 and 12 (17.64 %, not fresh tests), then card 10 (17.93 %) and card 02 (19.60 %). On Kaggle's public board, the models without a trend score best (card 04, card 02); card 11 scored about 0.20. For fresh goods, card 02 is cheaper if a euro of shortfall costs more than about 1.2× a euro of leftovers (Week 7).
+- **Kaggle (2026/27 competition, Team 2, public score; a check only):** card 01 19.5 %, card 02 19.0 %, card 11 about 20 %, **card 12 18.6 %** (card 04: best before card 12, exact score to add). Card 12 was chosen after card 11's public score, so this is no longer a pure check.
+- **Best so far:** card 12 (validation 17.64 %, Kaggle public 18.6 %, the best on both). Card 11 ties it in validation but scored about 20 % on Kaggle (falling trend). For the bakery: card 13's plan (card 12 × a small margin for bread and croissants).
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->

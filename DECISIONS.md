@@ -12,7 +12,7 @@ Newest first. One entry per decision taken at a stop point.
 
 ## 2026-12-21: Card 12 (Hanif): fix for card 11's Kaggle score, to submit
 **Canvas block:** 9
-**Decision:** Submit card 12 (card 11 without trend, each group's level set to its last 365 training days) to Kaggle. Keep card 11 on record.
+**Decision:** Submit card 12 (submitted 2026-12-21, public 0.186, our best) (card 11 without trend, each group's level set to its last 365 training days) to Kaggle. Keep card 11 on record.
 **Reason:** Card 11 scored about 0.20 on Kaggle's public board, worse than card 02 (0.19043) and Saikiran's card 04. Its upload file is correct; the likely cause is the frozen trend, which forecasts the Kaggle year 4–9 % below the 2017/18 level. Card 12 ties card 11 in validation (17.64 %) and does not assume a continued decline. Review: **accept**.
 **Known risks:** chosen after seeing a public Kaggle score (risk of fitting the public board; upload once). Slightly worse than card 11 in both practice years, when sales were still falling. Bread still 9.5 % too low in validation.
 **Alternatives considered:** card 11 without trend (19.32 %); trend re-anchored to the last year (17.51 %, assumes a continued decline); card 04 / card 02 (best on Kaggle so far, 1.95 points worse in validation).
