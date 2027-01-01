@@ -66,3 +66,4 @@ Written before the notebook, in `checks/`: same validation rows as card 01; one 
 
 ## Status (2027-01-01), lever 1 (Huie)
 Done, 9 of 15 runs. Holdout year: first network 20.15 % (spread 4.66), + weather 19.87 % (spread 4.32): weather **not kept** (0.29 < 4.66). Validation year: **19.00 %** (spread 1.35) vs card 10 17.93 %: forecast **REJECTED** (1.07 points worse; no group more than 2 points worse). Beats card 02 (19.60 %); bread 10 % too low vs card 10's 14 %. Hand-over to lever 2: the first network (card 10's features); the stopping epoch depends strongly on the seed (10 to 59). See `experiments/LOG.md` and the notebook's Result sections.
+Review (2027-01-01, `3_Model/card07_nn_huie/card07_review_report.md`, not independent): numbers reproduced, no leakage; the network fails on 24/31 Dec on weekdays never seen in training. Verdict (Huie): **forecast rejected, finding accept**; Kaggle file not uploaded as it is.

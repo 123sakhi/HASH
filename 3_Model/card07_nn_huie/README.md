@@ -18,4 +18,8 @@ Self-contained: nothing is imported from other cards.
 | `card07_test_predictions.csv`, `card07_submission.csv` | Kaggle refit per seed, and their mean for the prepared test year |
 | `card07_submission_kaggle.csv` | upload file, only local (D12, not committed) |
 
+| `card07_review_report.md` | review (`/review-results`, 2027-01-01) |
+
 Checks: `checks/test_card07_nn.py` (written before the notebook).
+
+**Result:** validation 19.00 % vs card 10 17.93 %: forecast rejected, finding accepted (Huie, 2027-01-01). Do not upload `card07_submission_kaggle.csv` as it is: 31 Dec 2018 is broken (see the review).

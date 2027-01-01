@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2027-01-01: Card 07, lever 1 (Huie, neural network): rejected, finding accepted
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule: validation MAPE 19.00 % (mean of 3 seeds, spread 1.35) vs card 10 17.93 %, so 1.07 points worse (week resampling: 95 % range 0.27 to 2.19 worse; worse in 99.9 % of resampled years); no group more than 2 points worse. Finding: **accept**. Card 10 stays the best card. Lever 1 choice for lever 2: the first network (card 10's features); + observed weather was not kept (holdout 0.29 points better, needed more than the seed spread 4.66). **The Kaggle file `card07_submission_kaggle.csv` is not uploaded as it is.**
+**Reason:** The network beats card 02 (19.60 %) and card 01 (22.04 %) and is less too low for bread (10 % vs 14 %), but it is worse than card 10 in five of six groups. The review (`3_Model/card07_nn_huie/card07_review_report.md`) found that it fails on 24/31 December on a weekday never seen in training (122.7 % vs 40.0 % on 11 rows; about 0.5 of the 1.07 points), and that on 31 Dec 2018 (a Monday) the seeds' Kaggle forecasts differ by a factor of 5 to 12.
+**Alternatives considered:** use the average of the 3 seeds' forecasts as the score (18.24 %, still worse than card 10; the rule uses the mean of the seeds' MAPEs); upload the Kaggle file as a check anyway (no: 31 Dec 2018 is broken); spend the 6 remaining runs on more input settings (not planned in the card, so not done).
+**Decided by:** Huie (2027-01-01), following the review's recommendation. The review was not independent (same session and agent that built the card); a teammate should go through it again.
+
 ## 2027-01-01: Card 07 (neural network): best card, lever, budget and early stopping
 **Canvas block:** 9
 **Decision:** Fixed before any training (details in `issues/07-neural-network.md`):
