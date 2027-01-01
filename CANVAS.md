@@ -87,6 +87,7 @@ Week 4 (team still has to agree):
 - **D9 Weekend:** `is_weekend` = 1 if `weekday_num` is 5 or 6 (Saturday, Sunday), else 0; also for the test year. Public holidays on weekdays stay 0 (they have their own flag). Not used next to `weekday` (both together repeat the same information); whether it replaces `weekday` is tested in the main model. Built by Huie.
 - **D10 Start of month:** `start_of_month` = 1 on days 1–3 of every month, else 0; also for the test year. No clear effect found, so only a candidate: tested once in the main model, dropped if validation MAPE does not improve. Built by Hanif.
 - **D11 University lectures:** `uni_lectures` = 1 on CAU lecture days (Christmas break = 0), else 0; also for the test year. Dates in `0_DataPreparation/hanif-university-lecture-dates.csv` with source and confidence; some are estimated. Candidate for card 08. Built by Hanif.
+- **D13 Trend:** `trend` = years since 2013-07-01 (days / 365.25), also for the test year. Two frozen versions, held at the last training day as in card 10: `trend_frozen_valid` (2017-07-31, validation split) and `trend_frozen_kaggle` (2018-07-31, Kaggle file). Use each only with its split. Notebook `0_DataPreparation/huie-trend.ipynb`, file `huie-trend-feature.csv`, checks `checks/test_trend.py`. Built by Huie.
 
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->

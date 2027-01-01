@@ -17,6 +17,8 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | prepared_data.csv | Prepared table from `0_DataPreparation/data-preparation.ipynb` | One row per date and product group | Column `set` = train (with turnover) or test (Kaggle year, turnover empty) |
 | weather_filled | Day where at least one weather value was filled by interpolation | 0/1 | 26 days, 13 in training, 13 in test year |
 | precipitation | Weather code 50–99 (drizzle, rain, snow, showers, thunderstorm) | 0/1 | Missing code counts as 0 |
+| trend | Years since the first day of the data, 2013-07-01 | Years (0 on 2013-07-01, +1 per 365.25 days) | With log(turnover) a coefficient means "x % per year". Card 09 uses it unfrozen (D13) |
+| Frozen trend (`trend_frozen_valid`, `trend_frozen_kaggle`) | `trend` held at its value on the last training day when forecasting | Years; held at 4.08 (2017-07-31) / 5.08 (2018-07-31) | Card 10. Use the column that matches the split, or the validation year leaks in |
 | is_holiday / day_before_holiday | Schleswig-Holstein public holiday / day before one | 0/1 | From package `holidays`; 24 and 31 Dec are separate flags, not public holidays |
 | seasonal_bread_season | Calendar months October to January | 0/1 | Fixed rule; the real season start varies (24 Oct–3 Nov) |
 | temp_band | Temperature category | cold <10 °C, mild 10–20 °C, warm ≥20 °C | Cut points are a draft |
