@@ -177,10 +177,11 @@ def metrics_over_seeds(preds):
 
 
 # ---------------------------------------------------------------- linear reference on the holdout year
-def linear_reference_on_holdout(data):
+def linear_reference_on_holdout(data, extra=()):
     """Card 10's model (one log-linear regression per group: weekday, month, events, trend held at the last fit
     day), refit on the step-a rows and evaluated on the holdout year. Copied, not imported (card rules).
-    Costs no network runs; lets us judge the network on the holdout year without touching the validation year."""
+    Costs no network runs; lets us judge the network on the holdout year without touching the validation year.
+    extra: more input columns (e.g. WEATHER), as in card 03."""
     train = data[data["set"] == "train"]
     fit = with_held_trend(train[train["Datum"] <= ES_FIT_END], ES_FIT_END, data)
     hold = with_held_trend(train[train["Datum"].between(*HOLDOUT)], ES_FIT_END, data)
@@ -188,7 +189,7 @@ def linear_reference_on_holdout(data):
     def design(rows):
         wd = pd.get_dummies(rows["weekday_num"].astype(int), prefix="wd").reindex(columns=[f"wd_{i}" for i in range(1, 7)], fill_value=0)
         m = pd.get_dummies(rows["month"].astype(int), prefix="m").reindex(columns=[f"m_{i}" for i in range(2, 13)], fill_value=0)
-        x = pd.concat([wd, m, rows[EVENTS + ["trend_frozen"]]], axis=1).astype(float)
+        x = pd.concat([wd, m, rows[EVENTS + ["trend_frozen"] + list(extra)]], axis=1).astype(float)
         x.insert(0, "const", 1.0)
         return x
 

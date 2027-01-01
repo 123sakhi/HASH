@@ -123,3 +123,14 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Checks:** `checks/test_card07_nn.py`: 12 pass; 3 fail as expected (Kaggle file, Step 6).
 **Verdict:** none yet (no decision at this step). The first network works but is 2.54 points worse than the linear model on the holdout year, in every group, and depends strongly on the seed. Next: + observed weather (runs 4–6).
 **Commit:** see `git log -- 3_Model/card07_nn_huie/`.
+
+## 2027-01-01: card 07, lever 1 (Huie): + observed weather (Step 5, runs 4–6 of 15)
+**Change vs. previous best:** first network (Step 4) + `Temperatur`, `Bewoelkung`, `Windgeschwindigkeit`, `precipitation` as inputs (35 inputs), nothing else. Observed weather, so a best case.
+**Data / features:** as Step 4. Notebook `3_Model/card07_nn_huie/card07-nn-inputs.ipynb`.
+**Config / seed(s):** as Step 4, seeds 0, 1, 2. Rule (card 07, fixed before running): keep weather only if its holdout MAPE (mean of 3 seeds) is lower than the first network's by more than the larger seed spread.
+**Holdout result:** **19.87 %** (seeds 22.46 / 19.00 / 18.14, spread 4.32) vs first network 20.15 % (spread 4.66): 0.29 points better, needed more than 4.66. Better with each seed (0.46 / 0.29 / 0.12). Best epochs 12 / 42 / 41. Side check: linear model (card 10's) + weather on the holdout year 17.91 % vs 17.62 % without (seasonal bread 43.57 vs 34.35 %).
+**By segment (holdout, weather / first):** Bread 19.92 / 20.49, Rolls 15.18 / 15.66, Croissants 21.37 / 21.24, Confectionery 24.89 / 24.88, Cakes 15.55 / 16.15, Seasonal bread 36.50 / 36.26. Sum of forecasts ÷ sales: bread 0.97 / 0.94, seasonal bread 0.76 / 0.73.
+**Validation result:** computed and saved, not looked at.
+**Checks:** `checks/test_card07_nn.py`: 12 pass; 3 fail as expected (Kaggle file, Step 6).
+**Verdict:** weather **not kept** by the lever rule (0.29 < 4.66). Lever 1 choice: the first network (card 10's features). Seed 0 stops early in both settings (best epoch 10 / 12), so the spread comes mostly from the seed, a point for lever 2. Still about 2.5 points worse than card 10's linear model on the holdout year.
+**Commit:** see `git log -- 3_Model/card07_nn_huie/`.
