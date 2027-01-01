@@ -72,7 +72,7 @@ def _mape(rows):
 # --- inputs ---------------------------------------------------------------------------------
 
 def test_inputs_are_the_planned_ones():
-    """First network = card 10's features (30 inputs); the weather setting adds exactly the 4 weather columns."""
+    """First network = card 10's features (31 inputs); the weather setting adds exactly the 4 weather columns."""
     features = _read("card07_features.csv")
     assert set(features["setting"]) <= set(SETTINGS)
     for setting, f in features.groupby("setting"):

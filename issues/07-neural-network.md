@@ -15,7 +15,7 @@ One network for **all six product groups** (the linear cards fit one model per g
 - one-hot: `weekday` (7, Monday to Sunday), `month` (12), `Warengruppe` (6)
 - 0/1: `is_holiday`, `day_before_holiday`, `christmas_eve`, `new_years_eve`, `KielerWoche`
 - trend, held at the last training day of the fit (D13): see "Split" below for which value
-- 30 inputs in total
+- 31 inputs in total (7 + 12 + 6 + 5 + 1)
 
 ### 3. First network
 `BatchNormalization()` → `Dense(16, relu)` → `Dense(16, relu)` → `Dense(1)` (no activation). Loss MSE, optimizer Adam (default learning rate 0.001), batch size 32, at most 300 epochs, early stopping on the holdout loss (patience 20, best weights restored).

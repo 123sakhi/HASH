@@ -112,3 +112,14 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Checks:** all 103 pass. 9 new in `checks/test_linear_cards.py` (8 for `card03`, red before the notebook ran, and 1 on complete, flagged weather).
 **Verdict:** forecast REJECTED by the card's rule (0.29 < 0.5 points). Weather stays out of the model. Review (fresh session, `3_Model/card03_review_report.md`): **accept**, all numbers reproduced, no leakage beyond the accepted best case. The gain rests mostly on seasonal bread (without it 0.21 points, 95 % range −0.04 to 0.44). With yesterday's weather (known the evening before) the gain is 0.20, so a real forecast would give roughly 0.2 to 0.29 points. Kiel Week got slightly worse (19.1 vs 18.4 %).
 **Commit:** see `git log -- 3_Model/card03-weather.ipynb`.
+
+## 2027-01-01: card 07, lever 1 (Huie): first neural network (Step 4, runs 1–3 of 15)
+**Change vs. previous best:** model: card 10's linear regressions (one per group) → one neural network for all six groups, same features (weekday, month, product group one-hot; 5 event flags; trend held at the last fit day): 31 inputs.
+**Data / features:** `0_DataPreparation/prepared_data.csv` + `huie-trend-feature.csv` (D13). Notebook `3_Model/card07_nn_huie/card07-nn-inputs.ipynb`, code `card07_nn.py`.
+**Config / seed(s):** BatchNormalization → Dense 16 ReLU → Dense 16 ReLU → Dense 1; MSE, Adam lr 0.001, batch 32, ≤ 300 epochs, early stopping patience 20 (best weights restored). Target log(turnover) standardised on the fit rows. Seeds 0, 1, 2 (Keras `set_random_seed`, op determinism on). Step a: fit 2013-07-01 to 2016-07-31, early stopping on the holdout year 2016-08-01 to 2017-07-31 (1,832 rows); step b: refit to 2017-07-31 with the best epoch count.
+**Holdout result (settings are compared here):** MAPE all groups, mean of 3 seeds **20.15 %** (seeds 22.92 / 19.28 / 18.26, spread 4.66) vs card 10's linear model refit on the same rows 17.62 % and the group average 32.09 %. Best epochs 10 / 43 / 59. Initial loss 1.14 (expected ≈ 1).
+**By segment (holdout, network mean / linear):** Bread 20.49 / 18.02, Rolls 15.66 / 12.66, Croissants 21.24 / 18.35, Confectionery 24.88 / 22.97, Cakes 16.15 / 13.63, Seasonal bread 36.26 / 34.35. Sum of forecasts ÷ sales: all 1.01 / 0.98, bread 0.94 / 0.92, seasonal bread 0.73 / 0.84.
+**Validation result:** computed and saved for the checks, not looked at (kept for the final comparison, card 07).
+**Checks:** `checks/test_card07_nn.py`: 12 pass; 3 fail as expected (Kaggle file, Step 6).
+**Verdict:** none yet (no decision at this step). The first network works but is 2.54 points worse than the linear model on the holdout year, in every group, and depends strongly on the seed. Next: + observed weather (runs 4–6).
+**Commit:** see `git log -- 3_Model/card07_nn_huie/`.

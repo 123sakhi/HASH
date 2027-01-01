@@ -12,6 +12,7 @@ Self-contained: nothing is imported from other cards.
 | `card07_nn.py` | the card's code: inputs, split, network, training |
 | `card07_features.csv` | the inputs of each setting |
 | `card07_runs.csv` | one row per run (budget: 15) |
+| `card07_losses.csv` | training and holdout loss per epoch, per setting and seed |
 | `card07_holdout_predictions.csv`, `card07_validation_predictions.csv` | forecasts per setting and seed |
 | `card07_validation_metrics.csv` | MAPE mean and spread over 3 seeds, per group |
 | `card07_test_predictions.csv`, `card07_submission.csv` | Kaggle refit per seed, and their mean for the prepared test year |
