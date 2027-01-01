@@ -112,3 +112,36 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Checks:** all 103 pass. 9 new in `checks/test_linear_cards.py` (8 for `card03`, red before the notebook ran, and 1 on complete, flagged weather).
 **Verdict:** forecast REJECTED by the card's rule (0.29 < 0.5 points). Weather stays out of the model. Review (fresh session, `3_Model/card03_review_report.md`): **accept**, all numbers reproduced, no leakage beyond the accepted best case. The gain rests mostly on seasonal bread (without it 0.21 points, 95 % range −0.04 to 0.44). With yesterday's weather (known the evening before) the gain is 0.20, so a real forecast would give roughly 0.2 to 0.29 points. Kiel Week got slightly worse (19.1 vs 18.4 %).
 **Commit:** see `git log -- 3_Model/card03-weather.ipynb`.
+
+## 2027-01-01: card 07, lever 1 (Huie): first neural network (Step 4, runs 1–3 of 15)
+**Change vs. previous best:** model: card 10's linear regressions (one per group) → one neural network for all six groups, same features (weekday, month, product group one-hot; 5 event flags; trend held at the last fit day): 31 inputs.
+**Data / features:** `0_DataPreparation/prepared_data.csv` + `huie-trend-feature.csv` (D13). Notebook `3_Model/card07_nn_huie/card07-nn-inputs.ipynb`, code `card07_nn.py`.
+**Config / seed(s):** BatchNormalization → Dense 16 ReLU → Dense 16 ReLU → Dense 1; MSE, Adam lr 0.001, batch 32, ≤ 300 epochs, early stopping patience 20 (best weights restored). Target log(turnover) standardised on the fit rows. Seeds 0, 1, 2 (Keras `set_random_seed`, op determinism on). Step a: fit 2013-07-01 to 2016-07-31, early stopping on the holdout year 2016-08-01 to 2017-07-31 (1,832 rows); step b: refit to 2017-07-31 with the best epoch count.
+**Holdout result (settings are compared here):** MAPE all groups, mean of 3 seeds **20.15 %** (seeds 22.92 / 19.28 / 18.26, spread 4.66) vs card 10's linear model refit on the same rows 17.62 % and the group average 32.09 %. Best epochs 10 / 43 / 59. Initial loss 1.14 (expected ≈ 1).
+**By segment (holdout, network mean / linear):** Bread 20.49 / 18.02, Rolls 15.66 / 12.66, Croissants 21.24 / 18.35, Confectionery 24.88 / 22.97, Cakes 16.15 / 13.63, Seasonal bread 36.26 / 34.35. Sum of forecasts ÷ sales: all 1.01 / 0.98, bread 0.94 / 0.92, seasonal bread 0.73 / 0.84.
+**Validation result:** computed and saved for the checks, not looked at (kept for the final comparison, card 07).
+**Checks:** `checks/test_card07_nn.py`: 12 pass; 3 fail as expected (Kaggle file, Step 6).
+**Verdict:** none yet (no decision at this step). The first network works but is 2.54 points worse than the linear model on the holdout year, in every group, and depends strongly on the seed. Next: + observed weather (runs 4–6).
+**Commit:** see `git log -- 3_Model/card07_nn_huie/`.
+
+## 2027-01-01: card 07, lever 1 (Huie): + observed weather (Step 5, runs 4–6 of 15)
+**Change vs. previous best:** first network (Step 4) + `Temperatur`, `Bewoelkung`, `Windgeschwindigkeit`, `precipitation` as inputs (35 inputs), nothing else. Observed weather, so a best case.
+**Data / features:** as Step 4. Notebook `3_Model/card07_nn_huie/card07-nn-inputs.ipynb`.
+**Config / seed(s):** as Step 4, seeds 0, 1, 2. Rule (card 07, fixed before running): keep weather only if its holdout MAPE (mean of 3 seeds) is lower than the first network's by more than the larger seed spread.
+**Holdout result:** **19.87 %** (seeds 22.46 / 19.00 / 18.14, spread 4.32) vs first network 20.15 % (spread 4.66): 0.29 points better, needed more than 4.66. Better with each seed (0.46 / 0.29 / 0.12). Best epochs 12 / 42 / 41. Side check: linear model (card 10's) + weather on the holdout year 17.91 % vs 17.62 % without (seasonal bread 43.57 vs 34.35 %).
+**By segment (holdout, weather / first):** Bread 19.92 / 20.49, Rolls 15.18 / 15.66, Croissants 21.37 / 21.24, Confectionery 24.89 / 24.88, Cakes 15.55 / 16.15, Seasonal bread 36.50 / 36.26. Sum of forecasts ÷ sales: bread 0.97 / 0.94, seasonal bread 0.76 / 0.73.
+**Validation result:** computed and saved, not looked at.
+**Checks:** `checks/test_card07_nn.py`: 12 pass; 3 fail as expected (Kaggle file, Step 6).
+**Verdict:** weather **not kept** by the lever rule (0.29 < 4.66). Lever 1 choice: the first network (card 10's features). Seed 0 stops early in both settings (best epoch 10 / 12), so the spread comes mostly from the seed, a point for lever 2. Still about 2.5 points worse than card 10's linear model on the holdout year.
+**Commit:** see `git log -- 3_Model/card07_nn_huie/`.
+
+## 2027-01-01: card 07, lever 1 (Huie): final comparison with card 10 and Kaggle file (Step 6, runs 7–9 of 15)
+**Change vs. previous best:** card 10's linear regressions → the first neural network (lever 1 choice, no weather), same features.
+**Data / features:** as Step 4. Notebook `3_Model/card07_nn_huie/card07-nn-inputs.ipynb`.
+**Config / seed(s):** as Step 4; seeds 0, 1, 2, each refit to 2017-07-31 with its own best epoch count (10 / 43 / 59). Kaggle: refit to 2018-07-31 with the same epoch counts, trend held at 2018-07-31, submission = mean of the 3 seeds.
+**Validation result:** MAPE all groups **19.00 %** (seeds 18.90 / 18.38 / 19.72, spread 1.35) vs card 10 17.93 %, card 02 19.60 %, card 01 22.04 %. 1.07 points worse than card 10.
+**By segment (network mean / card 10):** Bread 19.32 / 18.43, Rolls 12.92 / 11.83, Croissants 19.08 / 18.03, Confectionery 24.23 / 23.06, Cakes 14.75 / 13.18, Seasonal bread 49.06 / 50.65 (seed spread 7.52). Sum of forecasts ÷ sales: all 0.98 / 0.93, bread 0.90 / 0.86.
+**Checks:** `checks/test_card07_nn.py`: all 15 pass (Kaggle file included). Full suite: 111 pass, 13 fail (other cards' local Kaggle files, not present in this checkout; unrelated).
+**Verdict:** forecast **REJECTED** by the card's rule (not 1 point better, not better than the spread; no group more than 2 points worse). Card 10 stays the best card. The network beats card 02 and card 01 and is less too low for bread (10 % vs 14 %). Holdout and validation year agree on the ranking. Kaggle upload file made locally (1,830 ids), not uploaded. Budget: 9 of 15 runs used.
+**Commit:** see `git log -- 3_Model/card07_nn_huie/`.
+**Review and verdict (2027-01-01):** `/review-results`, not independent (same session), report `3_Model/card07_nn_huie/card07_review_report.md`. All numbers reproduced. New: 24/31 Dec 122.7 % vs card 10 40.0 % (11 rows; both Sundays in 2017, never seen in training); without them 0.58 points worse. Averaged seed forecasts 18.24 %. Kaggle file not to be uploaded (31 Dec 2018 seeds differ 5–12×). Verdict (Huie): **forecast rejected, finding accept.**

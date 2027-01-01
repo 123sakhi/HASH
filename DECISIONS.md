@@ -2,6 +2,26 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2027-01-01: Card 07, lever 1 (Huie, neural network): rejected, finding accepted
+**Canvas block:** 9
+**Decision:** Forecast **rejected** by the card's rule: validation MAPE 19.00 % (mean of 3 seeds, spread 1.35) vs card 10 17.93 %, so 1.07 points worse (week resampling: 95 % range 0.27 to 2.19 worse; worse in 99.9 % of resampled years); no group more than 2 points worse. Finding: **accept**. Card 10 stays the best card. Lever 1 choice for lever 2: the first network (card 10's features); + observed weather was not kept (holdout 0.29 points better, needed more than the seed spread 4.66). **The Kaggle file `card07_submission_kaggle.csv` is not uploaded as it is.**
+**Reason:** The network beats card 02 (19.60 %) and card 01 (22.04 %) and is less too low for bread (10 % vs 14 %), but it is worse than card 10 in five of six groups. The review (`3_Model/card07_nn_huie/card07_review_report.md`) found that it fails on 24/31 December on a weekday never seen in training (122.7 % vs 40.0 % on 11 rows; about 0.5 of the 1.07 points), and that on 31 Dec 2018 (a Monday) the seeds' Kaggle forecasts differ by a factor of 5 to 12.
+**Alternatives considered:** use the average of the 3 seeds' forecasts as the score (18.24 %, still worse than card 10; the rule uses the mean of the seeds' MAPEs); upload the Kaggle file as a check anyway (no: 31 Dec 2018 is broken); spend the 6 remaining runs on more input settings (not planned in the card, so not done).
+**Decided by:** Huie (2027-01-01), following the review's recommendation. The review was not independent (same session and agent that built the card); a teammate should go through it again.
+
+## 2027-01-01: Card 07 (neural network): best card, lever, budget and early stopping
+**Canvas block:** 9
+**Decision:** Fixed before any training (details in `issues/07-neural-network.md`):
+- **Best card = card 10** (17.93 %). This confirms the 2026-12-15 adoption of card 10; the network is compared against it and starts from its features.
+- **Lever owners:** 1 inputs = Huie; 2 learning rate / batch size / epochs, 3 size, 4 regularisation: still to be claimed.
+- **Budget: 15 runs per lever owner.** One run = one seed of one setting; early stopping + its refit count as one run.
+- **Early stopping on a holdout year** (2016-08-01 to 2017-07-31), fit on 2013-07-01 to 2016-07-31; then refit on all rows to 2017-07-31 with the found epoch count and predict card 01's validation rows. Settings within a lever are compared on the holdout year only.
+- **Lever 1 settings (Huie):** first network, then + observed weather (3 seeds each); 9 of 15 runs planned with the Kaggle file.
+- **Decision rule:** mean of 3 seeds at least 1 point better than card 10, better by more than the seed spread, no group more than 2 points worse.
+**Reason:** Early stopping on the validation year would tune on the rows we are scored on and make the network look better than it is. The refit gives the network the same data as card 10, so the comparison is fair.
+**Alternatives considered:** card 11 as best card (not merged, not a fresh test); early stopping on the validation year (leakage into the score); no refit (one year less data than card 10); counting the refit as a second run (only about 2 settings in 15 runs).
+**Decided by:** the team (reported by Huie, 2027-01-01); refit and lever 1 settings: Huie.
+
 ## 2027-01-01: Trend feature (D13)
 **Canvas block:** 6, 7
 **Decision:** Huie documents the trend as a feature of its own, see D13: `trend` = years since 2013-07-01 (days / 365.25) for every day 2013-07-01 to 2019-07-31, plus `trend_frozen_valid` (held at 2017-07-31) and `trend_frozen_kaggle` (held at 2018-07-31). File `0_DataPreparation/huie-trend-feature.csv`, notebook `0_DataPreparation/huie-trend.ipynb`, checks `checks/test_trend.py`.
