@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2027-01-01: Trend feature (D13)
+**Canvas block:** 6, 7
+**Decision:** Huie documents the trend as a feature of its own, see D13: `trend` = years since 2013-07-01 (days / 365.25) for every day 2013-07-01 to 2019-07-31, plus `trend_frozen_valid` (held at 2017-07-31) and `trend_frozen_kaggle` (held at 2018-07-31). File `0_DataPreparation/huie-trend-feature.csv`, notebook `0_DataPreparation/huie-trend.ipynb`, checks `checks/test_trend.py`.
+**Reason:** Card 10 (frozen trend) is the adopted best card, and later cards (card 07, neural network) need the same trend from one checked place instead of rebuilding it. The yearly level (training data, year 13/14 = 100) shows why it helps: rolls 83, croissants 88, cakes 86 in 2017/18, mostly from one step between 2014/15 and 2015/16; bread recovered in 2017/18 (+6.0 %), which is why the trend is held, not extended. Comes from the calendar, so known in advance; the frozen columns are held at the last day of their own training data, so no leakage if each is used only with its split.
+**Alternatives considered:** keep building the trend inside each model notebook (risk of different definitions, or freezing at the wrong date); one frozen column only (the freeze day depends on the split, so one column would be wrong for one of them); add it to `prepared_data.csv` (team to agree).
+**Decided by:** Huie. Team still has to agree.
+
 ## 2026-12-21: Card 03 (Hanif, observed weather): rejected
 **Canvas block:** 9
 **Decision:** Forecast **rejected** by the card's rule: 19.31 % vs 19.60 % for card 02, so 0.29 points better (95 % range 0.01 to 0.56; the rule needs 0.5), and no group is more than 1 point worse. Weather is not added to the model.

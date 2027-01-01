@@ -19,7 +19,7 @@ Team name: **HASH**
 - Additional data sources:
   - Public holidays for Schleswig-Holstein: Python package [`holidays`](https://pypi.org/project/holidays/) (installed with uv). Variables: `is_holiday`, `day_before_holiday`.
   - School holidays Schleswig-Holstein: openholidaysapi.org (Saikiran, D8). Variable: `school_holiday`.
-  - Calendar-only features: `is_weekend` (Huie, D9), `start_of_month` (Hanif, D10).
+  - Calendar-only features: `is_weekend` (Huie, D9), `start_of_month` (Hanif, D10), `trend` with `trend_frozen_valid` / `trend_frozen_kaggle` (Huie, D13): `0_DataPreparation/huie-trend-feature.csv`.
   - CAU lecture periods (Hanif, D11): `0_DataPreparation/hanif-university-lecture-dates.csv` (source and confidence per semester). Variable: `uni_lectures`.
 - Kaggle competition (course competition, Week 4): **[Bakery Sales Prediction Winter 2026/27](https://www.kaggle.com/competitions/bakery-sales-prediction-winter-2026-27)**. Team name on Kaggle: **Team 2** (EduHub team number). Not last year's `winter-2025-26` competition. Its `test.csv` is identical to this year's, checked on 2026-12-08, but scores there do not count.
   - **Test period:** 2018-08-01 to 2019-07-30. Kaggle's `test.csv` (columns `id`, `Datum`, `Warengruppe`) has **1,830 rows**: no rows on 10 days (31 Oct, 25/26 Dec 2018, 1 Jan, 20 Mar, 3 Apr, 19 Apr, 1 May, 10 Jul and 31 Jul 2019), and seasonal bread only from 2018-11-01 to 2018-12-28. Turnover is withheld. Our prepared test year (D6) has 1,948 rows, a superset, so uploads are filtered to Kaggle's ids (D12).
