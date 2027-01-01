@@ -134,3 +134,13 @@ One entry per run that counts. Never delete entries; mark superseded ones.
 **Checks:** `checks/test_card07_nn.py`: 12 pass; 3 fail as expected (Kaggle file, Step 6).
 **Verdict:** weather **not kept** by the lever rule (0.29 < 4.66). Lever 1 choice: the first network (card 10's features). Seed 0 stops early in both settings (best epoch 10 / 12), so the spread comes mostly from the seed, a point for lever 2. Still about 2.5 points worse than card 10's linear model on the holdout year.
 **Commit:** see `git log -- 3_Model/card07_nn_huie/`.
+
+## 2027-01-01: card 07, lever 1 (Huie): final comparison with card 10 and Kaggle file (Step 6, runs 7–9 of 15)
+**Change vs. previous best:** card 10's linear regressions → the first neural network (lever 1 choice, no weather), same features.
+**Data / features:** as Step 4. Notebook `3_Model/card07_nn_huie/card07-nn-inputs.ipynb`.
+**Config / seed(s):** as Step 4; seeds 0, 1, 2, each refit to 2017-07-31 with its own best epoch count (10 / 43 / 59). Kaggle: refit to 2018-07-31 with the same epoch counts, trend held at 2018-07-31, submission = mean of the 3 seeds.
+**Validation result:** MAPE all groups **19.00 %** (seeds 18.90 / 18.38 / 19.72, spread 1.35) vs card 10 17.93 %, card 02 19.60 %, card 01 22.04 %. 1.07 points worse than card 10.
+**By segment (network mean / card 10):** Bread 19.32 / 18.43, Rolls 12.92 / 11.83, Croissants 19.08 / 18.03, Confectionery 24.23 / 23.06, Cakes 14.75 / 13.18, Seasonal bread 49.06 / 50.65 (seed spread 7.52). Sum of forecasts ÷ sales: all 0.98 / 0.93, bread 0.90 / 0.86.
+**Checks:** `checks/test_card07_nn.py`: all 15 pass (Kaggle file included). Full suite: 111 pass, 13 fail (other cards' local Kaggle files, not present in this checkout; unrelated).
+**Verdict:** forecast **REJECTED** by the card's rule (not 1 point better, not better than the spread; no group more than 2 points worse). Card 10 stays the best card. The network beats card 02 and card 01 and is less too low for bread (10 % vs 14 %). Holdout and validation year agree on the ranking. Kaggle upload file made locally (1,830 ids), not uploaded. Budget: 9 of 15 runs used.
+**Commit:** see `git log -- 3_Model/card07_nn_huie/`.
